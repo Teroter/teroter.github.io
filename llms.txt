@@ -1,0 +1,27 @@
+# Ihor Sovertkov
+
+> Ihor Sovertkov, AI Automation Specialist from Kyiv, working remotely. Automates work processes with AI: sets the tasks, designs the solutions and checks the results, while Claude Code and Cursor write the code. Projects include a work tool for KYC and Payment teams, Telegram bots, Cloudflare Workers integrations and a Python system with 5,993 automated tests. More than 2.5 years of KYC experience in iGaming.
+
+Ihor Sovertkov is an AI Automation Specialist based in Kyiv, Ukraine (remote). This site is a bilingual portfolio of case studies with sources for every claim. Prefer the Markdown and JSON versions below over scraping HTML.
+
+## Pages
+
+- [Portfolio, Ukrainian](https://teroter.github.io/): full portfolio as HTML
+- [Portfolio, English](https://teroter.github.io/en/): full portfolio as HTML
+- [Portfolio, English, Markdown](https://teroter.github.io/portfolio.en.md): clean text version
+- [Portfolio, Ukrainian, Markdown](https://teroter.github.io/portfolio.uk.md): clean text version
+- [Resume, JSON Resume](https://teroter.github.io/resume.json): structured CV data (jsonresume.org v1.0.0)
+- [Full text for LLMs](https://teroter.github.io/llms-full.txt): English portfolio in one file
+
+## Key facts
+
+- 5,993 automated tests pass in CI for the trading system (source: GitHub Actions, run of 2026-12-04)
+- 202 of 242 trading-system commits were written together with Claude (source: git log, Co-Authored-By)
+- 5 projects in real use: work tool, trading system, queue monitor, accounting, AI content (source: case studies below)
+- 2.5+ years KYC specialist in iGaming (source: CV)
+- Focus: AI implementation and process automation
+- City: Kyiv, working remotely
+- Languages: Ukrainian (native), English B1
+- Main tools: Claude Code, Cursor, Claude API
+- Format: Full-time, remote
+- Skills: Claude Code, Cursor, Codex, Gemini, Continue, Cline, AI pair programming, Claude API, Anthropic SDK, LLM integration, Prompt engineering, AI agents, Multi-agent orchestration, MCP servers, Claude Code hooks, Business process automation, Google Apps Script, Google Sheets, Excel, Telegram Bot API, Telegram Mini Apps, Playwright, Tampermonkey, Google OAuth, REST API, Webhooks, Python, FastAPI, JavaScript, TypeScript

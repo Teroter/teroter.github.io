@@ -1,0 +1,366 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Ihor Sovertkov",
+    "label": "AI Automation Specialist",
+    "url": "https://teroter.github.io/",
+    "summary": "Ihor Sovertkov, AI Automation Specialist from Kyiv, working remotely. Automates work processes with AI: sets the tasks, designs the solutions and checks the results, while Claude Code and Cursor write the code. Projects include a work tool for KYC and Payment teams, Telegram bots, Cloudflare Workers integrations and a Python system with 5,993 automated tests. More than 2.5 years of KYC experience in iGaming.",
+    "location": {
+      "city": "Kyiv",
+      "countryCode": "UA"
+    },
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "Teroter",
+        "url": "https://github.com/Teroter"
+      }
+    ],
+    "email": "j.isovertkov@gmail.com"
+  },
+  "work": [
+    {
+      "name": "Native Apps (iGaming)",
+      "position": "KYC Specialist",
+      "highlights": [
+        "I check passports, proof of address, statements and receipts for authenticity and signs of forgery.",
+        "I process requests within a 5-minute SLA, usually within 2 minutes, and escalate suspicious cases (KYCAID).",
+        "I built the department's internal tool (case study above): real-time counters, links, calculators. Newcomers adapt faster, and statuses are no longer updated by hand.",
+        "I modernized Excel reports and tracking tables with AI: less manual work, more accurate data."
+      ],
+      "startDate": "2024-02"
+    },
+    {
+      "name": "Vodafone Ukraine",
+      "position": "Information Center Specialist",
+      "highlights": [
+        "Customer consultations in chats with a high volume of requests; from 10/2023, home internet and social media."
+      ],
+      "startDate": "2023-03",
+      "endDate": "2024-02"
+    },
+    {
+      "name": "Kyivstar",
+      "position": "Contact Center Specialist",
+      "highlights": [
+        "Customer support, later service for contract and business subscribers."
+      ],
+      "startDate": "2022-01",
+      "endDate": "2022-12"
+    }
+  ],
+  "education": [
+    {
+      "institution": "Lviv Polytechnic National University",
+      "area": "Automation and Computer-Integrated Technologies",
+      "studyType": "Bachelor's studies, 2 years completed"
+    }
+  ],
+  "skills": [
+    {
+      "name": "AI-assisted development",
+      "keywords": [
+        "Claude Code",
+        "Cursor",
+        "Codex",
+        "Gemini",
+        "Continue",
+        "Cline",
+        "AI pair programming"
+      ]
+    },
+    {
+      "name": "LLM & AI agents",
+      "keywords": [
+        "Claude API",
+        "Anthropic SDK",
+        "LLM integration",
+        "Prompt engineering",
+        "AI agents",
+        "Multi-agent orchestration",
+        "MCP servers",
+        "Claude Code hooks"
+      ]
+    },
+    {
+      "name": "Process automation & integrations",
+      "keywords": [
+        "Business process automation",
+        "Google Apps Script",
+        "Google Sheets",
+        "Excel",
+        "Telegram Bot API",
+        "Telegram Mini Apps",
+        "Playwright",
+        "Tampermonkey",
+        "Google OAuth",
+        "REST API",
+        "Webhooks"
+      ]
+    },
+    {
+      "name": "Backend & data",
+      "keywords": [
+        "Python",
+        "FastAPI",
+        "JavaScript",
+        "TypeScript",
+        "Node.js",
+        "Fastify",
+        "React",
+        "Vue",
+        "MySQL",
+        "Redis",
+        "SQLite"
+      ]
+    },
+    {
+      "name": "Cloud & DevOps",
+      "keywords": [
+        "Cloudflare Workers",
+        "Cloudflare D1",
+        "Cloudflare KV",
+        "Durable Objects",
+        "Docker",
+        "PM2",
+        "nginx",
+        "Linux",
+        "VPS",
+        "Git",
+        "GitHub Actions",
+        "gitleaks"
+      ]
+    },
+    {
+      "name": "Testing & quality",
+      "keywords": [
+        "pytest",
+        "Vitest",
+        "Unity Test Framework",
+        "Code review",
+        "Security audit"
+      ]
+    },
+    {
+      "name": "Generative AI media",
+      "keywords": [
+        "ComfyUI",
+        "Stable Diffusion XL",
+        "Flux",
+        "LoRA training",
+        "RunPod",
+        "Gemini"
+      ]
+    },
+    {
+      "name": "Compliance domain",
+      "keywords": [
+        "KYC",
+        "AML",
+        "CDD",
+        "GDPR",
+        "Document verification",
+        "Fraud monitoring",
+        "iGaming"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "language": "Ukrainian",
+      "fluency": "native"
+    },
+    {
+      "language": "English",
+      "fluency": "B1"
+    }
+  ],
+  "projects": [
+    {
+      "name": "A work tool for the KYC and Payment team",
+      "description": "A web tool that agents keep open all shift next to the CRM. It turns copied data into ready-made replies, runs shared queues, and stores notes and instructions.",
+      "highlights": [
+        "Instructions, links and calculators are in one place, so newcomers get up to speed faster.",
+        "Statuses of shared queues update automatically, and nobody maintains them by hand any more.",
+        "Colleagues keep the tool open for the whole shift.",
+        "Templates: you paste a CRM row (card, IBAN, transactions) and get a ready text where the card number is masked down to the first and last 4 digits.",
+        "A shared queue counter with a log, process locking and a 3-minute timeout, so two people do not take the same task.",
+        "A builder for approval messages, distribution calculators, quick links to state registries and a postal code lookup.",
+        "Personal notes, drag-and-drop blocks and themes. Blocks and instructions are visible depending on the role.",
+        "An admin panel: access, global messages, block roles, terms of use with versions and a consent log.",
+        "The first version (from 2025-11) is a custom platform: Google sign-in, JWT, roles, feature flags, subscriptions, health monitoring, real-time updates, and separate stage and prod on a VPS.",
+        "The second version (from 2026-11) is a migration to Google Apps Script and a Cloudflare Worker with a new design and an API for the desktop monitor."
+      ],
+      "keywords": [
+        "Google Apps Script",
+        "Cloudflare Workers",
+        "React",
+        "Fastify",
+        "MySQL",
+        "Redis",
+        "Google OAuth",
+        "WebSocket"
+      ],
+      "startDate": "2025-11"
+    },
+    {
+      "name": "CRM queue monitor, Telegram bot and license server",
+      "description": "A Windows program watches the CRM queues of an iGaming operator and sends alerts to Telegram. It proposes repetitive actions, and a person confirms them. A Cloudflare server issues browser tools under licenses.",
+      "highlights": [
+        "Alerts arrive in Telegram, so the agent does not need to keep refreshing CRM pages.",
+        "Repetitive actions in the payment queue pass checks and go into a log, and a person makes the decision.",
+        "New features reach users without reinstalling.",
+        "A background monitor for Windows (Python and Playwright) checks each queue every 30–60 seconds and sends alerts to Telegram.",
+        "A Telegram bot with a Mini App for settings and the commands /settings, /link, /pause, /resume.",
+        "Semi-automatic actions in the payment queue: the bot proposes an action, a person confirms it with a Telegram button. A set of checks runs before every action, and an entry goes into an atomic state log after it, so nothing is processed twice.",
+        "An Inno Setup installer with a tray icon, protection against a second launch, and updates verified by SHA-256.",
+        "License server: a Cloudflare Worker with key activation, licenses, quotas and an admin panel. It assembles a separate set of browser scripts for each user.",
+        "New features reach users in real time through a Durable Object, without polling the server."
+      ],
+      "keywords": [
+        "Python",
+        "Playwright",
+        "Telegram Bot API",
+        "Telegram Mini App",
+        "Cloudflare Workers",
+        "D1",
+        "KV",
+        "Durable Objects",
+        "TypeScript",
+        "Inno Setup",
+        "Vitest"
+      ],
+      "startDate": "2026-11"
+    },
+    {
+      "name": "An autonomous trading system with risk control",
+      "description": "A Binance futures bot collects market data and news, makes decisions with an ensemble of models and passes every order through RiskGate. It runs in test modes, with no real funds. 5,993 automated tests pass in CI.",
+      "highlights": [
+        "5,993 tests pass in CI (run of 2026-12-04). In September 2026 there were 971.",
+        "The bot runs in safe modes. Live trading is disabled by policy until the later gates of the plan pass.",
+        "I make no profitability claims: the goal of the project is reliability and risk control.",
+        "A decision pipeline: market data over WebSocket, features, market regime, a calibrated ensemble of forecasts, strategy choice, position sizing, execution.",
+        "RiskGate: limits can only reduce or reject an order, and if data is missing, the order is rejected. Isolated margin, liquidation buffer, daily CVaR, a ban on martingale.",
+        "News analysis through the Claude API gives a qualitative market sentiment score. Urgent news has a fast path through Haiku.",
+        "Stop-loss and take-profit sit on the exchange itself. After a connection drop, the bot blocks new entries, reconciles positions and backfills missed candles.",
+        "An exchange simulator with a margin and liquidation model. I checked the formula against testnet: 15 of 15 cases within ±0.1 %.",
+        "A backtester with walk-forward and overfitting corrections (DSR, PBO), offline RL, a Telegram bot and a local dashboard."
+      ],
+      "keywords": [
+        "Python 3.11",
+        "FastAPI",
+        "Claude API",
+        "LightGBM",
+        "PyTorch",
+        "Binance API",
+        "Telegram",
+        "React",
+        "Docker",
+        "PM2",
+        "GitHub Actions"
+      ],
+      "startDate": "2026-09"
+    },
+    {
+      "name": "Offline accounting for a military unit",
+      "description": "Two programs for a laptop without internet: an invoice generator that reads SAP exports, and local accounting for fuels and lubricants with an encrypted database.",
+      "highlights": [
+        "Invoices and monthly reports are no longer filled in by hand.",
+        "The programs run on a machine without internet, and the data stays encrypted on the machine.",
+        "The invoice generator reads SAP exports and builds .xlsm files with formulas that open correctly in MS Excel.",
+        "A local web app for fuels and lubricants accounting (FastAPI and Vue on 127.0.0.1): balances, movements, monthly reports as printable Excel forms.",
+        "The SQLite database is encrypted with SQLite3 Multiple Ciphers (AES).",
+        "Embedded Python and a .bat launcher: nothing needs to be installed, and the programs make no internet requests.",
+        "In-place updates with a backup copy of the data."
+      ],
+      "keywords": [
+        "Python 3.13 (embedded)",
+        "FastAPI",
+        "Vue",
+        "SQLite3 Multiple Ciphers",
+        "Excel (.xlsm)",
+        "pytest"
+      ],
+      "startDate": "2026-11"
+    },
+    {
+      "name": "AI content: a character brand from idea to publication",
+      "description": "A pipeline for an original anime character: content plan, prompts, generation in ComfyUI, a custom LoRA for recognizability, upscaling to 4K, packaging and publishing.",
+      "highlights": [
+        "A series of finished 4K images with a recognizable character, released on the content plan.",
+        "Posts following the content plan started on 2026-11-24.",
+        "Content plan: 43 weekly and monthly plans.",
+        "A custom character LoRA: a dataset of 49 captioned images, 40 epochs, trained on RunPod.",
+        "Generation in ComfyUI on a remote GPU, then refinement (inpaint) and upscaling to 4K.",
+        "Python scripts package a release: sizes for each platform, duplicate checks, metadata.",
+        "Brand guide: the character's voice, banners and avatars for each platform.",
+        "Video experiments: replacing a character in real footage (WAN SCAIL-2 and SAM3 masks) and short clips from a single photo (Wan 2.2, Gemini)."
+      ],
+      "keywords": [
+        "ComfyUI",
+        "Krea 2",
+        "SDXL",
+        "Flux",
+        "IP-Adapter / FaceID",
+        "WAN 2.1 / 2.2",
+        "SAM3",
+        "LoRA",
+        "RunPod",
+        "Python",
+        "Gemini"
+      ],
+      "startDate": "2026-10"
+    },
+    {
+      "name": "Mobile puzzle game on Unity",
+      "description": "An Android puzzle game on Unity 6: arrows reveal a hidden pixel picture.",
+      "highlights": [
+        "The solver guarantees that no level has a dead end. The game has a level generator, a difficulty curve, encrypted saves and an architecture with separate layers and DI. Opus wrote the specifications and algorithms, Sonnet wrote the interface and editor tools, and Haiku handled translations and JSON. 9 Claude branches worked in parallel in git worktrees, and 294 of 294 EditMode tests passed as of 2026-10-20."
+      ],
+      "keywords": [
+        "Unity 6",
+        "C#",
+        "Firebase",
+        "AdMob / UMP",
+        "Play Games",
+        "Remote Config"
+      ],
+      "startDate": "2026-09"
+    },
+    {
+      "name": "Air-threat map with an alert forecast",
+      "description": "A private map of air threats and a forecast of alert start times for Kyiv.",
+      "highlights": [
+        "It collects data from public sources and Telegram channels, parses text with rules and no LLM, merges messages into tracks and forecasts the start of an alert with a LightGBM model that has an accuracy check. The map runs on a Cloudflare Worker and MapLibre, and the bot is available only to the owner. The python-reviewer and security-reviewer agents checked every phase."
+      ],
+      "keywords": [
+        "Python",
+        "LightGBM",
+        "Telethon",
+        "Cloudflare Workers",
+        "MapLibre",
+        "Docker"
+      ],
+      "startDate": "2026-12"
+    },
+    {
+      "name": "Ukrainian game localizations",
+      "description": "Fan translations of games into Ukrainian, made with AI, together with the tools.",
+      "highlights": [
+        "I translated with AI, then edited and checked the result. A text game on Steam: a full 1.0 patch (17 scene files, interface, language choice at start-up) with an installer, backup and uninstall. A detective game on Unity 5.6: a pipeline for Unity 5.6 binary assets, with a table of 14,677 rows, a glossary of 317 terms, a check of 88 fonts for Cyrillic support, and scripts for extracting and inserting text."
+      ],
+      "keywords": [
+        "Python",
+        "ChoiceScript",
+        "Unity assets",
+        "TextMeshPro"
+      ],
+      "startDate": "2026-07",
+      "endDate": "2026-09"
+    }
+  ],
+  "meta": {
+    "version": "v1.0.0",
+    "canonical": "https://teroter.github.io/resume.json"
+  }
+}
