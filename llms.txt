@@ -23,5 +23,5 @@ Ihor Sovertkov is an AI Automation Specialist based in Kyiv, Ukraine (remote). T
 - City: Kyiv, working remotely
 - Languages: Ukrainian (native), English B1
 - Main tools: Claude Code, Cursor, Claude API
-- Format: Full-time, remote
+- Format: Full-time, part-time or freelance; remote
 - Skills: Claude Code, Cursor, Codex, Gemini, Continue, Cline, AI pair programming, Claude API, Anthropic SDK, LLM integration, Prompt engineering, AI agents, Multi-agent orchestration, MCP servers, Claude Code hooks, Business process automation, Google Apps Script, Google Sheets, Excel, Telegram Bot API, Telegram Mini Apps, Playwright, Tampermonkey, Google OAuth, REST API, Webhooks, Python, FastAPI, JavaScript, TypeScript

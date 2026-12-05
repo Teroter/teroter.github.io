@@ -1,6 +1,7 @@
 /* "Verified dossier" - see content/DESIGN.md. System fonts only, no external requests. */
 
 :root {
+  color-scheme: light;
   --paper: #EEF2F0;
   --sheet: #F8FAF9;
   --ink: #1B2A3A;
@@ -9,6 +10,15 @@
   --teal-text: #236560;   /* teal darkened for small text: AA on paper and sheet */
   --stamp: #5B4BB7;
   --line: #C9D4D0;
+  --tint: rgba(47, 127, 122, 0.07);         /* teal wash: machine-readable zone */
+  --code-bg: rgba(47, 127, 122, 0.1);
+  --veil: rgba(248, 250, 249, 0.72);        /* sheet colour behind the stamp */
+  --veil-strong: rgba(248, 250, 249, 0.94);
+  --shadow: rgba(27, 42, 58, 0.45);
+  --shadow-s: rgba(27, 42, 58, 0.12);
+  --ci-bg: #1B2A3A;
+  --ci-fg: #E4EEEB;
+  --guilloche: url("../svg/guilloche.svg");
 
   --font-display: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
   --font-body: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
@@ -27,6 +37,37 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --topbar-h: 56px;
 }
+
+/* Dark theme: "the dossier at night". The system decides by default (color-scheme: light dark);
+   the head script pins data-theme to the saved choice. Browsers without light-dark() stay light. */
+@supports (color: light-dark(#000, #fff)) {
+  :root {
+    color-scheme: light dark;
+    --paper: light-dark(#EEF2F0, #0F191D);
+    --sheet: light-dark(#F8FAF9, #15232A);
+    --ink: light-dark(#1B2A3A, #E2EBE7);
+    --muted: light-dark(#5E6E79, #9DB0B8);
+    --teal: light-dark(#2F7F7A, #4FAFA6);
+    --teal-text: light-dark(#236560, #6FC7BE);
+    --stamp: light-dark(#5B4BB7, #A396F2);
+    --line: light-dark(#C9D4D0, #2B3D45);
+    --tint: light-dark(rgba(47, 127, 122, 0.07), rgba(79, 175, 166, 0.08));
+    --code-bg: light-dark(rgba(47, 127, 122, 0.1), rgba(79, 175, 166, 0.14));
+    --veil: light-dark(rgba(248, 250, 249, 0.72), rgba(21, 35, 42, 0.72));
+    --veil-strong: light-dark(rgba(248, 250, 249, 0.94), rgba(21, 35, 42, 0.94));
+    --shadow: light-dark(rgba(27, 42, 58, 0.45), rgba(0, 0, 0, 0.7));
+    --shadow-s: light-dark(rgba(27, 42, 58, 0.12), rgba(0, 0, 0, 0.4));
+    --ci-bg: light-dark(#1B2A3A, #0A1316);
+    --ci-fg: light-dark(#E4EEEB, #D3E1DC);
+  }
+  :root[data-theme="dark"] { --guilloche: url("../svg/guilloche-dark.svg"); }
+  @media screen and (prefers-color-scheme: dark) {
+    :root:not([data-theme]) { --guilloche: url("../svg/guilloche-dark.svg"); }
+  }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+}
+html.print-build { color-scheme: light; --guilloche: url("../svg/guilloche.svg"); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { font-size: 17px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -65,7 +106,7 @@ code, .src-v {
   font-family: var(--font-mono);
   font-size: 0.88em;
 }
-code { background: rgba(47, 127, 122, 0.1); padding: 3px 8px; border-radius: 3px; }
+code { background: var(--code-bg); padding: 3px 8px; border-radius: 3px; }
 dl, dd { margin: 0; }
 table { border-collapse: collapse; width: 100%; }
 
@@ -98,6 +139,19 @@ table { border-collapse: collapse; width: 100%; }
 .lang { display: flex; gap: 0.2rem; font-family: var(--font-display); font-size: 1rem; }
 .lang > * { padding: 4px 12px; border: 1px solid transparent; border-radius: 4px; text-decoration: none; }
 .lang-cur { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+.tb-tools { display: flex; align-items: center; gap: 0.5rem; }
+.theme-btn {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; flex: none;
+  border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer;
+  transition: transform 140ms var(--ease-out), border-color 140ms ease;
+}
+.theme-btn[hidden] { display: none; }
+.theme-btn:active { transform: scale(0.94); }
+.theme-btn .ic { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.theme-btn .ic-sun, :root[data-theme="dark"] .theme-btn .ic-moon { display: none; }
+:root[data-theme="dark"] .theme-btn .ic-sun { display: block; }
+@media (hover: hover) and (pointer: fine) { .theme-btn:hover { border-color: var(--ink); } }
+@media (prefers-reduced-motion: reduce) { .theme-btn { transition: none; } }
 .nav { grid-column: 1 / -1; order: 3; }
 .nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.1rem 1.1rem; padding: 0; margin: 0; max-width: none; }
 .nav li + li { margin: 0; }
@@ -122,10 +176,10 @@ table { border-collapse: collapse; width: 100%; }
 .datapage {
   --dp-pad: clamp(18px, 3.5vw, 40px);
   position: relative; overflow: hidden;
-  background: var(--sheet) url("../svg/guilloche.svg") center / cover no-repeat;
+  background: var(--sheet) var(--guilloche) center / cover no-repeat;
   border: 1px solid var(--line); border-radius: 14px;
   padding: 0;
-  box-shadow: 0 22px 40px -32px rgba(27, 42, 58, 0.45);
+  box-shadow: 0 22px 40px -32px var(--shadow);
 }
 .dp-body { padding: var(--dp-pad); }
 .dp-top { display: grid; grid-template-columns: auto 1fr; gap: clamp(14px, 3vw, 36px); align-items: start; }
@@ -134,6 +188,7 @@ table { border-collapse: collapse; width: 100%; }
 .em-bg { fill: var(--sheet); }
 .em-ring { fill: none; stroke: var(--ink); stroke-width: 2; }
 .em-core { fill: var(--sheet); stroke: var(--teal); stroke-width: 1.2; }
+.em-guil { stroke: var(--teal); }
 .em-text { font-family: var(--font-display); font-weight: 700; font-size: 30px; fill: var(--ink); letter-spacing: 1px; }
 
 .dp-h1 { font-weight: 400; display: block; font-stretch: 100%; font-variation-settings: "wdth" 100; }
@@ -170,7 +225,7 @@ table { border-collapse: collapse; width: 100%; }
 .mrz {
   margin: 0;
   padding: 14px var(--dp-pad);
-  background: rgba(47, 127, 122, 0.07); border-top: 1px dashed var(--teal);
+  background: var(--tint); border-top: 1px dashed var(--teal);
   font-family: var(--font-mono); font-size: clamp(9.5px, 2.75vw, 17px);
   letter-spacing: 0.05em; line-height: 1.5; color: var(--ink);
   overflow: hidden; white-space: pre; user-select: none;
@@ -183,7 +238,7 @@ table { border-collapse: collapse; width: 100%; }
   color: var(--stamp); font-family: var(--font-display); font-weight: 700;
   font-size: clamp(1.15rem, 3.4vw, 2rem); line-height: 1.1; letter-spacing: 0.02em;
   transform: rotate(-8deg); opacity: 0.9; pointer-events: none;
-  background: rgba(248, 250, 249, 0.72);
+  background: var(--veil);
 }
 @media (max-width: 640px) { .stamp { top: auto; bottom: 4.8rem; } }
 /* One motion moment: the stamp lands once. Without JS, or with reduced motion, it is simply visible. */
@@ -307,7 +362,7 @@ details.more[open] > summary { margin-bottom: 0.8rem; }
 .tk-s { color: var(--teal-text); }
 .ev-code-note { color: var(--muted); font-size: var(--fs-s); margin: 0.3rem 0 0; }
 
-.ev-ci-strip { margin: 0; padding: 11px 16px; max-width: none; background: var(--ink); color: #E4EEEB; border-radius: 6px; overflow-x: auto; }
+.ev-ci-strip { margin: 0; padding: 11px 16px; max-width: none; background: var(--ci-bg); color: var(--ci-fg); border-radius: 6px; overflow-x: auto; }
 .ev-ci-strip samp { font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.5; white-space: pre; }
 .ev-block .ev-cap { margin-bottom: 0; }
 .ev-block .ev-ci-strip + .ev-cap { margin-top: 0.5rem; }
@@ -348,8 +403,8 @@ details.more[open] > summary { margin-bottom: 0.8rem; }
 .ev-link:focus-visible { outline-offset: 3px; border-radius: 6px; }
 .ev-zoom {
   position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center; width: 32px; height: 32px;
-  border: 1px solid var(--line); border-radius: 50%; background: rgba(248, 250, 249, 0.94); color: var(--ink);
-  box-shadow: 0 1px 2px rgba(27, 42, 58, 0.12);
+  border: 1px solid var(--line); border-radius: 50%; background: var(--veil-strong); color: var(--ink);
+  box-shadow: 0 1px 2px var(--shadow-s);
 }
 @media (hover: hover) and (pointer: fine) {
   .reel-btn:hover:not(:disabled) { border-color: var(--ink); }
@@ -366,6 +421,8 @@ details.more[open] > summary { margin-bottom: 0.8rem; }
   .ev-graphs:not([data-count="1"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .ev-block figcaption.ev-graph-meta { margin: 0; color: var(--ink); max-width: none; }
+/* Graph renders are white sheets: dim them a little so they do not glare on the dark page. */
+@media screen { :root[data-theme="dark"] .ev-graph .ev-link img { filter: brightness(0.86); } }
 .ev-graph-title { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-m); line-height: 1.2; margin: 0 0 0.8rem; }
 .ev-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.4rem; margin: 0; }
 @media (min-width: 760px) { .ev-graphs:not([data-count="1"]) .ev-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem 1rem; } }
@@ -404,7 +461,7 @@ html.lb-open { overflow: hidden; scrollbar-gutter: stable; }
 .lb-cap { margin: 0; flex: 1; min-width: 0; max-width: none; font-size: 0.95rem; line-height: 1.35; }
 .lb-btn { width: 40px; height: 40px; background: rgba(238, 242, 240, 0.08); border-color: rgba(238, 242, 240, 0.22); color: #F8FAF9; }
 .lb-btn[hidden] { display: none; }
-.lb-zoom[aria-pressed="true"] { background: #F8FAF9; border-color: #F8FAF9; color: var(--ink); }
+.lb-zoom[aria-pressed="true"] { background: #F8FAF9; border-color: #F8FAF9; color: #1B2A3A; }
 .lb-stage { position: relative; overflow: hidden; margin: 0 clamp(8px, 6vw, 88px) clamp(10px, 3vw, 28px); touch-action: pan-y pinch-zoom; }
 .lb-img {
   position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: 100%; max-height: 100%;
@@ -481,6 +538,8 @@ a.big { font-family: var(--font-display); font-size: var(--fs-l); font-weight: 6
 @page { size: A4; margin: 14mm 14mm 16mm; }
 @media print {
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* Paper is always the light dossier, whatever theme the screen used. */
+  :root, :root[data-theme] { color-scheme: light; --guilloche: url("../svg/guilloche.svg"); }
   html { font-size: 11.5px; }
   body { background: #fff; line-height: 1.45; }
   .wrap { max-width: none; padding-inline: 0; }

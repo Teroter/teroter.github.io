@@ -17,7 +17,7 @@ For more than 2.5 years I have worked as a KYC specialist in iGaming, checking d
 - City: Kyiv, working remotely
 - Languages: Ukrainian (native), English B1
 - Main tools: Claude Code, Cursor, Claude API
-- Format: Full-time, remote
+- Format: Full-time, part-time or freelance; remote
 
 ## How I work with AI
 
@@ -27,7 +27,7 @@ I write almost no code myself. My job is to define the task, make decisions and 
 2. **Plan with gates**. Opus writes a plan with phases, and each phase has a completion criterion. In large projects every change comes with a changelog file. (Source: `Trading system: phases R0–R2 with gates, 91 changelog files`)
 3. **The right model for the task**. Haiku searches and reads code, Sonnet writes code and reviews it, Opus plans and diagnoses hard failures. My hook blocks subagents that use other models. (Source: `~/.claude/CLAUDE.md, hooks/anthropic-model-guard.mjs`)
 4. **Tests with the code**. In projects with tests, the agent writes them together with the function, and a task stays open until the test run is green. (Source: `5,993 tests in the trading-system CI; 294/294 EditMode tests in the mobile game (2026-10-20)`)
-5. **Independent review and security**. A separate reviewer agent checks the code. Sensitive changes get a security review on Opus, and gitleaks catches secrets in commits. (Source: `Work-tool security audit: 5 low-severity findings, none higher`)
+5. **Independent review and security**. A separate reviewer agent checks the code. Sensitive changes get a security review on Opus, and gitleaks catches secrets in commits. (Source: `Work-tool security audit passed: no critical or high-severity issues`)
 6. **Release and support**. I deploy only on my own command. The targets vary: a VPS with PM2, Cloudflare Workers, a Windows installer, or embedded Python for a machine without internet. (Source: `stage → prod, Inno Setup, Docker, embedded Python`)
 
 This process is written into my orchestration policy for Claude Code: model roles, effort levels and the rule "one repair attempt, then a diagnosis on Opus, then stop and report".
@@ -55,13 +55,13 @@ Five projects that show best how I work. The code is private, so each figure has
 - Personal notes, drag-and-drop blocks and themes. Blocks and instructions are visible depending on the role.
 - An admin panel: access, global messages, block roles, terms of use with versions and a consent log.
 - The first version (from 2025-11) is a custom platform: Google sign-in, JWT, roles, feature flags, subscriptions, health monitoring, real-time updates, and separate stage and prod on a VPS.
-- The second version (from 2026-11) is a migration to Google Apps Script and a Cloudflare Worker with a new design and an API for the desktop monitor.
+- The second version (from 2026-04) is a migration to Google Apps Script and a Cloudflare Worker with a new design and an API for the desktop monitor.
 
 #### How AI did the work
 
 - I built the first version with Cursor and Claude. I built the second in Claude Code: 15 of 18 commits have Claude as a co-author.
 - Before the redesign, the agent described the product in PRODUCT.md (who the user is, how they work, accessibility requirements) and assembled DESIGN.md with color tokens and typography.
-- A Claude-based audit checked security twice. The second run found 5 low-severity issues and none of medium severity or higher.
+- A Claude-based audit checked security twice. The repeat audit passed with no critical or high-severity issues.
 
 #### Results
 
@@ -74,7 +74,7 @@ Five projects that show best how I work. The code is private, so each figure has
 - Users: **KYC and Payment agents of an online operator** (Source: `PRODUCT.md`)
 - Versions: **v1: React + Fastify on a VPS; v2: Apps Script + Worker** (Source: `two private repositories`)
 - v2 commits with Claude: **15 of 18** (Source: `git log, 2026-12-04`)
-- Security audit: **5 findings, all low severity** (Source: `security-audit, run-2`)
+- Security audit: **Passed: no critical or high-severity issues** (Source: `repeat code audit`)
 - Period: **since 2025-11** (Source: `GitHub`)
 
 #### How the second version of the tool is built
@@ -89,7 +89,7 @@ Five projects that show best how I work. The code is private, so each figure has
 
 #### Evidence
 
-The code is private, so I show the interface with demo data, the code structure and the work history. The name and internal data on the screenshots are covered.
+The code is private, so I show the interface with demo data, the code structure and the work history. The name and internal data on the screenshots are covered. The git history of the second version starts on 2026-11-13, although the Apps Script project itself was created in April 2026.
 
 **Screenshots**
 
@@ -150,7 +150,7 @@ I will show the code and a demo at an interview. On request I can give temporary
 
 *A Windows program watches the CRM queues of an iGaming operator and sends alerts to Telegram. It proposes repetitive actions, and a person confirms them. A Cloudflare server issues browser tools under licenses.*
 
-**Period:** 2026-11 — present  **My role:** Task definition, architecture, safety rules for the agents, testing.  **Status:** Working version  **Stack:** Python, Playwright, Telegram Bot API, Telegram Mini App, Cloudflare Workers, D1, KV, Durable Objects, TypeScript, Inno Setup, Vitest
+**Period:** 2026-08 — present  **My role:** Task definition, architecture, safety rules for the agents, testing.  **Status:** Working version  **Stack:** Python, Playwright, Telegram Bot API, Telegram Mini App, Cloudflare Workers, D1, KV, Durable Objects, TypeScript, Inno Setup, Vitest
 
 #### Problem
 
@@ -184,7 +184,7 @@ I will show the code and a demo at an interview. On request I can give temporary
 - Monitor commits with Claude: **30 of 46** (Source: `gh api`)
 - Queue check interval: **30–60 seconds** (Source: `monitor configuration`)
 - Action confirmation: **by a person, with a Telegram button** (Source: `AGENTS.md, monitor code`)
-- Period: **since 2026-11-05** (Source: `GitHub`)
+- Period: **since 2026-08-03** (Source: `first run, monitor log`)
 
 #### How the monitor, the bot and the license server work together
 
@@ -199,7 +199,7 @@ I will show the code and a demo at an interview. On request I can give temporary
 
 #### Evidence
 
-The code is private, so I show the structure of the monitor and the license server, the work history and a short code excerpt.
+The code is private, so I show the structure of the monitor and the license server, the work history and a short code excerpt. The monitor's git history starts on 2026-11-13: before that, from August 2026, the program was developed without git.
 
 **Codebase graph**
 
@@ -251,7 +251,7 @@ I will show the code and a demo at an interview. On request I can give temporary
 
 *A Binance futures bot collects market data and news, makes decisions with an ensemble of models and passes every order through RiskGate. It runs in test modes, with no real funds. 5,993 automated tests pass in CI.*
 
-**Period:** 2026-09 — present  **My role:** Task definition, plan with phases and gates, risk rules, acceptance of every phase.  **Status:** Test modes: dry run and testnet  **Stack:** Python 3.11, FastAPI, Claude API, LightGBM, PyTorch, Binance API, Telegram, React, Docker, PM2, GitHub Actions
+**Period:** 2026-03 — present  **My role:** Task definition, plan with phases and gates, risk rules, acceptance of every phase.  **Status:** Test modes: dry run and testnet  **Stack:** Python 3.11, FastAPI, Claude API, LightGBM, PyTorch, Binance API, Telegram, React, Docker, PM2, GitHub Actions
 
 #### Problem
 
@@ -277,7 +277,6 @@ I will show the code and a demo at an interview. On request I can give temporary
 
 - 5,993 tests pass in CI (run of 2026-12-04). In September 2026 there were 971.
 - The bot runs in safe modes. Live trading is disabled by policy until the later gates of the plan pass.
-- I make no profitability claims: the goal of the project is reliability and risk control.
 
 #### Facts
 
@@ -299,7 +298,7 @@ I will show the code and a demo at an interview. On request I can give temporary
 
 #### Evidence
 
-The code is private, so I show the code structure, the work history, a code excerpt and the output of the latest test run.
+The code is private, so I show the code structure, the work history, a code excerpt and the output of the latest test run. The git history was cleaned in September 2026, so commits show from then on, while the first version of the system dates from March 2026.
 
 **Codebase graph**
 
@@ -391,7 +390,7 @@ I will show the code and a demo at an interview. On request I can give temporary
 - Environment: **embedded Python 3.13, no installation** (Source: `README`)
 - Database encryption: **SQLite3 Multiple Ciphers, AES** (Source: `README`)
 - Network: **no internet requests** (Source: `README`)
-- Period: **since 2026-11-27** (Source: `GitHub`)
+- Period: **since 2026-11-23** (Source: `project files`)
 
 #### Data flow in the offline accounting tool
 
@@ -581,15 +580,18 @@ Lviv Polytechnic National University, Automation and Computer-Integrated Technol
 - **2022–2024**: Customer support at Kyivstar and Vodafone: a high volume of requests, clear scripts, working for results.
 - **2024**: KYC in iGaming. First automation of reports and tables with AI assistants.
 - **2025-11**: My first web app from scratch with Cursor and Claude: Google sign-in, roles, admin panel, stage and prod on a VPS.
+- **2026-03**: The first version of the trading system in Python: market data, risk, strategies, a Telegram bot.
+- **2026-04**: The second version of the work tool: a migration to Google Apps Script.
 - **2026-07**: Ukrainian localization of a text game on Steam: patch 1.0 with an installer.
+- **2026-08**: A CRM queue monitor: Python, Playwright and a Telegram bot on a Cloudflare Worker.
 - **2026-09**: Claude Code becomes my main tool: a mobile game on Unity and the trading system with a plan of gates, tests and CI.
 - **2026-10**: ComfyUI workflows, video generation on a remote GPU, code review with a Sonnet and Opus pair.
-- **2026-11**: LoRA training and the launch of the content pipeline, Cloudflare Workers in the queue monitor and license server, the second version of the work tool on Apps Script, offline accounting for a military unit, my own agent orchestration policy.
+- **2026-11**: LoRA training and the launch of the content pipeline, a license server on Cloudflare Workers, offline accounting for a military unit, my own agent orchestration policy.
 - **2026-12**: An air-threat map with a LightGBM forecast and an accuracy check; 5,993 tests pass in the trading-system CI.
 
 ## Contact
 
-I am looking for full-time remote work: AI implementation and process automation, internal tools, bots, integrations. My KYC/AML experience is useful in fintech and iGaming.
+I am open to remote work: full-time, part-time or individual freelance tasks. Areas: AI implementation and process automation, internal tools, bots, integrations. My KYC/AML experience is useful in fintech and iGaming.
 
 - Email: j.isovertkov@gmail.com
 - GitHub: https://github.com/Teroter (The repositories are private. I will show code and demos at an interview.)

@@ -64,6 +64,92 @@
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
 
+  // Saved choices (theme, language). Storage can be blocked: then the choice lasts for this page only.
+  function store(key, value) {
+    try { window.localStorage.setItem(key, value); } catch (e) { /* storage blocked: nothing to keep */ }
+  }
+  function stored(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  // Analytics event, when the analytics script has loaded; a no-op otherwise.
+  function track(name, data) {
+    if (window.umami && typeof window.umami.track === 'function') { window.umami.track(name, data); }
+  }
+
+  // Theme: the head script already set data-theme (saved choice or the system one).
+  var darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var PAPER = { light: '#EEF2F0', dark: '#0F191D' };   // = --paper in style.css, THEME_COLORS in render.py
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    var btn = document.querySelector('.theme-btn');
+    if (btn) { btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false'); }
+    // The browser chrome follows the page, not the system, once the visitor picks a theme.
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) { metas[i].setAttribute('content', PAPER[theme]); }
+  }
+  // Without CSS light-dark() the dark palette cannot apply: the page stays light and the toggle hidden.
+  function supportsDarkTheme() {
+    return !!(window.CSS && CSS.supports && CSS.supports('color', 'light-dark(#000,#fff)'));
+  }
+  function setupTheme() {
+    var btn = document.querySelector('.theme-btn');
+    if (!btn || !supportsDarkTheme()) { return; }
+    btn.hidden = false;
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      store('theme', next);
+      applyTheme(next);
+    });
+    // No saved choice: keep following the system when it switches.
+    if (darkQuery) {
+      var follow = function (e) { if (!stored('theme')) { applyTheme(e.matches ? 'dark' : 'light'); } };
+      if (darkQuery.addEventListener) { darkQuery.addEventListener('change', follow); }
+      else if (darkQuery.addListener) { darkQuery.addListener(follow); }
+    }
+  }
+
+  // Language: a click on the switcher is an explicit choice; the head script honours it next time.
+  // window.name covers visitors whose storage is blocked: it lives as long as this tab stays on the site.
+  function setupLangSwitch() {
+    var links = document.querySelectorAll('.lang-link[hreflang]');
+    function choose() {
+      store('lang', this.getAttribute('hreflang'));
+      window.name = 'lang-switch';
+    }
+    for (var i = 0; i < links.length; i++) {
+      links[i].addEventListener('click', choose);
+      links[i].addEventListener('auxclick', choose);   // middle click: a new tab, same choice
+    }
+  }
+
+  // Click events for analytics: [data-track="name"] plus data-track-* properties. The link is never
+  // held back, so a slow analytics server cannot delay navigation.
+  function setupClickTracking() {
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest ? e.target.closest('[data-track]') : null;
+      if (!el) { return; }
+      var data = {};
+      for (var i = 0; i < el.attributes.length; i++) {
+        var a = el.attributes[i];
+        if (a.name.indexOf('data-track-') === 0) { data[a.name.slice(11)] = a.value; }
+      }
+      track(el.getAttribute('data-track'), data);
+    });
+  }
+
+  // Which case files people open (for analytics).
+  function setupDetailsTracking() {
+    var all = document.querySelectorAll('details');
+    for (var i = 0; i < all.length; i++) {
+      all[i].addEventListener('toggle', function () {
+        if (!this.open) { return; }
+        var box = this.closest('.case, .section');
+        track('details-open', { section: box ? box.id : '', kind: this.className || 'details' });
+      });
+    }
+  }
+
   // Reels: one row of screenshots. The arrows scroll by most of a screen; scroll snap lands on a frame.
   var EDGE_PX = 2;
   var STEP_SHARE = 0.85;
@@ -178,6 +264,8 @@
       root.classList.add('lb-open');
       dlg.showModal();
       refreshZoom();
+      var box = link.closest('.case');
+      track('image-open', { section: box ? box.id : '' });
     }
 
     document.addEventListener('click', function (e) {
@@ -248,6 +336,10 @@
   }
 
   function enhance() {
+    setupTheme();
+    setupLangSwitch();
+    setupClickTracking();
+    setupDetailsTracking();
     trackSections();
     var reels = document.querySelectorAll('.reel');
     for (var r = 0; r < reels.length; r++) { setupReel(reels[r]); }
