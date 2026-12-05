@@ -132,8 +132,6 @@ function updateState(value) {
 
 Unchanged excerpt from the client side of the tool.
 
-I will show the code and a demo at an interview. On request I can give temporary read-only access to a repository.
-
 #### Technical details of the first version
 
 - Frontend: React 19, React Router, Zustand, Framer Motion, Vite.
@@ -239,8 +237,6 @@ def atomic_json_write(path: Path, data: Any) -> None:
 ```
 
 With this write, every queue action goes into the log without the risk of a corrupted file.
-
-I will show the code and a demo at an interview. On request I can give temporary read-only access to a repository.
 
 #### Tests and security
 
@@ -348,8 +344,6 @@ Shortened. The exchange client checks the approval before every order, so an ord
 
 Latest CI test run
 
-I will show the code and a demo at an interview. On request I can give temporary read-only access to a repository.
-
 #### What the tests check
 
 - Mutation and property tests for RiskGate.
@@ -413,8 +407,6 @@ Code structure that graphify built from the AST: a dot is a function, class or m
 **Commit activity**
 
 - Commits per week: 50 commits over 2 weeks, 2026-11-23 – 2026-11-30
-
-I will show the code and a demo at an interview. On request I can give temporary read-only access to a repository.
 
 ### AI content: a character brand from idea to publication
 
@@ -594,6 +586,6 @@ Lviv Polytechnic National University, Automation and Computer-Integrated Technol
 I am open to remote work: full-time, part-time or individual freelance tasks. Areas: AI implementation and process automation, internal tools, bots, integrations. My KYC/AML experience is useful in fintech and iGaming.
 
 - Email: j.isovertkov@gmail.com
-- GitHub: https://github.com/Teroter (The repositories are private. I will show code and demos at an interview.)
+- GitHub: https://github.com/Teroter (The repositories are private.)
 - LinkedIn: https://www.linkedin.com/in/ihor-sovertkov/
 - Web: https://teroter.github.io/en/
