@@ -595,4 +595,5 @@ def verify_gate_token(decision, spec, *, ttl_seconds=DEFAULT_TOKEN_TTL_SECONDS, 
 
 - Email: j.isovertkov@gmail.com
 - GitHub: https://github.com/Teroter (Репозиторії приватні. Код і демо покажу на співбесіді.)
+- LinkedIn: https://www.linkedin.com/in/ihor-sovertkov/
 - Web: https://teroter.github.io/

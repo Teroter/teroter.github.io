@@ -12,6 +12,8 @@ Ihor Sovertkov is an AI Automation Specialist based in Kyiv, Ukraine (remote). T
 - [Portfolio, Ukrainian, Markdown](https://teroter.github.io/portfolio.uk.md): clean text version
 - [Resume, JSON Resume](https://teroter.github.io/resume.json): structured CV data (jsonresume.org v1.0.0)
 - [Full text for LLMs](https://teroter.github.io/llms-full.txt): English portfolio in one file
+- [GitHub profile](https://github.com/Teroter)
+- [LinkedIn profile](https://www.linkedin.com/in/ihor-sovertkov/)
 
 ## Key facts
 

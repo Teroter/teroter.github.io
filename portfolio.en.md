@@ -595,4 +595,5 @@ I am open to remote work: full-time, part-time or individual freelance tasks. Ar
 
 - Email: j.isovertkov@gmail.com
 - GitHub: https://github.com/Teroter (The repositories are private. I will show code and demos at an interview.)
+- LinkedIn: https://www.linkedin.com/in/ihor-sovertkov/
 - Web: https://teroter.github.io/en/
