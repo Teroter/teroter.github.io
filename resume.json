@@ -31,7 +31,7 @@
         "I check passports, proof of address, statements and receipts for authenticity and signs of forgery.",
         "I process requests within a 5-minute SLA, usually within 2 minutes, and escalate suspicious cases (KYCAID).",
         "I built the department's internal tool (case study above): real-time counters, links, calculators. Newcomers adapt faster, and statuses are no longer updated by hand.",
-        "I modernized Excel reports and tracking tables with AI: less manual work, more accurate data."
+        "I reworked Excel reports and tracking tables with AI, which cut manual work and made the data more accurate."
       ],
       "startDate": "2024-02"
     },
@@ -39,7 +39,7 @@
       "name": "Vodafone Ukraine",
       "position": "Information Center Specialist",
       "highlights": [
-        "Customer consultations in chats with a high volume of requests; from 10/2023, home internet and social media."
+        "Customer consultations in chats with a high volume of requests; from 10/2023 also home internet and social media."
       ],
       "startDate": "2023-03",
       "endDate": "2024-02"
@@ -177,7 +177,7 @@
     },
     {
       "language": "English",
-      "fluency": "B1"
+      "fluency": "B1, I read technical documentation and use English daily at work"
     }
   ],
   "projects": [
@@ -193,8 +193,8 @@
         "A builder for approval messages, distribution calculators, quick links to state registries and a postal code lookup.",
         "Personal notes, drag-and-drop blocks and themes. Blocks and instructions are visible depending on the role.",
         "An admin panel: access, global messages, block roles, terms of use with versions and a consent log.",
-        "The first version (from 2025-11) is a custom platform: Google sign-in, JWT, roles, feature flags, subscriptions, health monitoring, real-time updates, and separate stage and prod on a VPS.",
-        "The second version (from 2026-04) is a migration to Google Apps Script and a Cloudflare Worker with a new design and an API for the desktop monitor."
+        "The first version (from 2025-11) was a custom platform: Google sign-in, JWT, roles, feature flags, subscriptions, health monitoring, real-time updates, and separate stage and prod on a VPS.",
+        "The second version (from 2026-04) moved to Google Apps Script and a Cloudflare Worker and got a new design and an API for the desktop monitor."
       ],
       "keywords": [
         "Google Apps Script",
@@ -291,7 +291,7 @@
       "name": "AI content: a character brand from idea to publication",
       "description": "A pipeline for an original anime character: content plan, prompts, generation in ComfyUI, a custom LoRA for recognizability, upscaling to 4K, packaging and publishing.",
       "highlights": [
-        "A series of finished 4K images with a recognizable character, released on the content plan.",
+        "A series of finished 4K images in which the character is easy to recognize.",
         "Posts following the content plan started on 2026-11-24.",
         "Content plan: 43 weekly and monthly plans.",
         "A custom character LoRA: a dataset of 49 captioned images, 40 epochs, trained on RunPod.",
@@ -319,7 +319,7 @@
       "name": "Mobile puzzle game on Unity",
       "description": "An Android puzzle game on Unity 6: arrows reveal a hidden pixel picture.",
       "highlights": [
-        "The solver guarantees that no level has a dead end. The game has a level generator, a difficulty curve, encrypted saves and an architecture with separate layers and DI. Opus wrote the specifications and algorithms, Sonnet wrote the interface and editor tools, and Haiku handled translations and JSON. 9 Claude branches worked in parallel in git worktrees, and 294 of 294 EditMode tests passed as of 2026-10-20."
+        "The solver guarantees that no level has a dead end. The game has a level generator, a difficulty curve, encrypted saves and an architecture with separate layers and DI. Opus wrote the specifications and algorithms, Sonnet wrote the interface and editor tools, and Haiku handled translations and JSON. Nine Claude branches worked in parallel in git worktrees. As of 2026-10-20, 294 of 294 EditMode tests passed."
       ],
       "keywords": [
         "Unity 6",
@@ -349,9 +349,9 @@
     },
     {
       "name": "Ukrainian game localizations",
-      "description": "Fan translations of games into Ukrainian, made with AI, together with the tools.",
+      "description": "Fan translations of games into Ukrainian, made with AI, and the tools behind them.",
       "highlights": [
-        "I translated with AI, then edited and checked the result. A text game on Steam: a full 1.0 patch (17 scene files, interface, language choice at start-up) with an installer, backup and uninstall. A detective game on Unity 5.6: a pipeline for Unity 5.6 binary assets, with a table of 14,677 rows, a glossary of 317 terms, a check of 88 fonts for Cyrillic support, and scripts for extracting and inserting text."
+        "I translated with AI, then edited and checked the result. A text game on Steam: a full 1.0 patch (17 scene files, interface, language choice at start-up) with an installer, backup and uninstall. For a detective game on Unity 5.6 there is a pipeline for its binary assets: a table of 14,677 rows, a glossary of 317 terms, a check of 88 fonts for Cyrillic support, and scripts for extracting and inserting text."
       ],
       "keywords": [
         "Python",

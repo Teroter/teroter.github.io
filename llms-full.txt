@@ -6,7 +6,7 @@
 
 I automate work processes with AI. I set the task, design the solution and check the result, while Claude Code and Cursor write the code under my direction. This is how I got a work tool for KYC and Payment teams that colleagues use every day, a trading system with almost six thousand automated tests, an offline accounting tool for a military unit and the other projects below.
 
-For more than 2.5 years I have worked as a KYC specialist in iGaming, checking documents for authenticity within a 5-minute SLA. That is where I got a habit you can see in this portfolio: every figure has its source next to it.
+For more than 2.5 years I have worked as a KYC specialist in iGaming, checking documents for authenticity within a 5-minute SLA. That is why every figure here has its source next to it.
 
 - **5,993** automated tests pass in CI for the trading system (Source: `GitHub Actions, run of 2026-12-04`)
 - **202 of 242** trading-system commits were written together with Claude (Source: `git log, Co-Authored-By`)
@@ -21,20 +21,20 @@ For more than 2.5 years I have worked as a KYC specialist in iGaming, checking d
 
 ## How I work with AI
 
-I write almost no code myself. My job is to define the task, make decisions and check that the agents did what was needed. The process is the same for a bot, a game or a tool for colleagues.
+I write almost no code myself. I define the task, make the decisions and check that the agents did what was needed. The process is the same for a bot, a game or a tool for colleagues.
 
 1. **Task and rules**. I describe the problem in the user's words and write down the constraints: who uses the tool, whether there is internet, what is sensitive. Larger projects have a CLAUDE.md or AGENTS.md with rules for the agents. (Source: `CLAUDE.md, AGENTS.md, PRODUCT.md in the repositories`)
 2. **Plan with gates**. Opus writes a plan with phases, and each phase has a completion criterion. In large projects every change comes with a changelog file. (Source: `Trading system: phases R0–R2 with gates, 91 changelog files`)
 3. **The right model for the task**. Haiku searches and reads code, Sonnet writes code and reviews it, Opus plans and diagnoses hard failures. My hook blocks subagents that use other models. (Source: `~/.claude/CLAUDE.md, hooks/anthropic-model-guard.mjs`)
 4. **Tests with the code**. In projects with tests, the agent writes them together with the function, and a task stays open until the test run is green. (Source: `5,993 tests in the trading-system CI; 294/294 EditMode tests in the mobile game (2026-10-20)`)
 5. **Independent review and security**. A separate reviewer agent checks the code. Sensitive changes get a security review on Opus, and gitleaks catches secrets in commits. (Source: `Work-tool security audit passed: no critical or high-severity issues`)
-6. **Release and support**. I deploy only on my own command. The targets vary: a VPS with PM2, Cloudflare Workers, a Windows installer, or embedded Python for a machine without internet. (Source: `stage → prod, Inno Setup, Docker, embedded Python`)
+6. **Release and support**. Nothing gets deployed until I say so. The targets vary: a VPS with PM2, Cloudflare Workers, a Windows installer, or embedded Python for a machine without internet. (Source: `stage → prod, Inno Setup, Docker, embedded Python`)
 
 This process is written into my orchestration policy for Claude Code: model roles, effort levels and the rule "one repair attempt, then a diagnosis on Opus, then stop and report".
 
 ## Case studies
 
-Five projects that show best how I work. The code is private, so each figure has its source next to it for checking.
+The five projects that best show how I work. The code is private, so each figure says where it comes from.
 
 ### A work tool for the KYC and Payment team
 
@@ -54,12 +54,12 @@ Five projects that show best how I work. The code is private, so each figure has
 - A builder for approval messages, distribution calculators, quick links to state registries and a postal code lookup.
 - Personal notes, drag-and-drop blocks and themes. Blocks and instructions are visible depending on the role.
 - An admin panel: access, global messages, block roles, terms of use with versions and a consent log.
-- The first version (from 2025-11) is a custom platform: Google sign-in, JWT, roles, feature flags, subscriptions, health monitoring, real-time updates, and separate stage and prod on a VPS.
-- The second version (from 2026-04) is a migration to Google Apps Script and a Cloudflare Worker with a new design and an API for the desktop monitor.
+- The first version (from 2025-11) was a custom platform: Google sign-in, JWT, roles, feature flags, subscriptions, health monitoring, real-time updates, and separate stage and prod on a VPS.
+- The second version (from 2026-04) moved to Google Apps Script and a Cloudflare Worker and got a new design and an API for the desktop monitor.
 
 #### How AI did the work
 
-- I built the first version with Cursor and Claude. I built the second in Claude Code: 15 of 18 commits have Claude as a co-author.
+- I built the first version with Cursor and Claude and the second in Claude Code, where 15 of 18 commits have Claude as a co-author.
 - Before the redesign, the agent described the product in PRODUCT.md (who the user is, how they work, accessibility requirements) and assembled DESIGN.md with color tokens and typography.
 - A Claude-based audit checked security twice. The repeat audit passed with no critical or high-severity issues.
 
@@ -434,7 +434,7 @@ Code structure that graphify built from the AST: a dot is a function, class or m
 
 #### Results
 
-- A series of finished 4K images with a recognizable character, released on the content plan.
+- A series of finished 4K images in which the character is easy to recognize.
 - Posts following the content plan started on 2026-11-24.
 
 #### Facts
@@ -461,7 +461,7 @@ Code structure that graphify built from the AST: a dot is a function, class or m
 
 **Period:** 2026-09 — present  **Status:** Preparing for a closed test on Google Play  **Stack:** Unity 6, C#, Firebase, AdMob / UMP, Play Games, Remote Config
 
-The solver guarantees that no level has a dead end. The game has a level generator, a difficulty curve, encrypted saves and an architecture with separate layers and DI. Opus wrote the specifications and algorithms, Sonnet wrote the interface and editor tools, and Haiku handled translations and JSON. 9 Claude branches worked in parallel in git worktrees, and 294 of 294 EditMode tests passed as of 2026-10-20.
+The solver guarantees that no level has a dead end. The game has a level generator, a difficulty curve, encrypted saves and an architecture with separate layers and DI. Opus wrote the specifications and algorithms, Sonnet wrote the interface and editor tools, and Haiku handled translations and JSON. Nine Claude branches worked in parallel in git worktrees. As of 2026-10-20, 294 of 294 EditMode tests passed.
 
 ### Air-threat map with an alert forecast
 
@@ -473,11 +473,11 @@ It collects data from public sources and Telegram channels, parses text with rul
 
 ### Ukrainian game localizations
 
-*Fan translations of games into Ukrainian, made with AI, together with the tools.*
+*Fan translations of games into Ukrainian, made with AI, and the tools behind them.*
 
 **Period:** 2026-07 — 2026-09  **Status:** Patch 1.0 released; second game in progress  **Stack:** Python, ChoiceScript, Unity assets, TextMeshPro
 
-I translated with AI, then edited and checked the result. A text game on Steam: a full 1.0 patch (17 scene files, interface, language choice at start-up) with an installer, backup and uninstall. A detective game on Unity 5.6: a pipeline for Unity 5.6 binary assets, with a table of 14,677 rows, a glossary of 317 terms, a check of 88 fonts for Cyrillic support, and scripts for extracting and inserting text.
+I translated with AI, then edited and checked the result. A text game on Steam: a full 1.0 patch (17 scene files, interface, language choice at start-up) with an installer, backup and uninstall. For a detective game on Unity 5.6 there is a pipeline for its binary assets: a table of 14,677 rows, a glossary of 317 terms, a check of 88 fonts for Cyrillic support, and scripts for extracting and inserting text.
 
 ## Skills
 
@@ -544,13 +544,13 @@ I translated with AI, then edited and checked the result. A text game on Steam: 
 - I check passports, proof of address, statements and receipts for authenticity and signs of forgery.
 - I process requests within a 5-minute SLA, usually within 2 minutes, and escalate suspicious cases (KYCAID).
 - I built the department's internal tool (case study above): real-time counters, links, calculators. Newcomers adapt faster, and statuses are no longer updated by hand.
-- I modernized Excel reports and tracking tables with AI: less manual work, more accurate data.
+- I reworked Excel reports and tracking tables with AI, which cut manual work and made the data more accurate.
 
 ### Information Center Specialist, Vodafone Ukraine
 
 *03/2023 — 02/2024*
 
-- Customer consultations in chats with a high volume of requests; from 10/2023, home internet and social media.
+- Customer consultations in chats with a high volume of requests; from 10/2023 also home internet and social media.
 
 ### Contact Center Specialist, Kyivstar
 
@@ -564,12 +564,12 @@ Lviv Polytechnic National University, Automation and Computer-Integrated Technol
 
 ## Languages
 
-- Ukrainian — native
-- English — B1: I read technical documentation and use it daily at work
+- Ukrainian: native
+- English: B1, I read technical documentation and use English daily at work
 
 ## What I learned
 
-- **2022–2024**: Customer support at Kyivstar and Vodafone: a high volume of requests, clear scripts, working for results.
+- **2022–2024**: Customer support at Kyivstar and Vodafone: a high volume of requests and work to clear scripts.
 - **2024**: KYC in iGaming. First automation of reports and tables with AI assistants.
 - **2025-11**: My first web app from scratch with Cursor and Claude: Google sign-in, roles, admin panel, stage and prod on a VPS.
 - **2026-03**: The first version of the trading system in Python: market data, risk, strategies, a Telegram bot.
