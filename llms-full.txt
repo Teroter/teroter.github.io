@@ -100,7 +100,9 @@ The code is private, so I show the interface with demo data, the code structure 
 
 **Codebase graph**
 
-- Second version of the tool. Code structure that graphify built from the AST: a dot is a function, class or module, a colour is a group of related code. Labels removed.: 33 files, 338 nodes, 615 links, 21 groups, 4309057, 2026-12-04 commit
+- Second version of the tool: 33 files, 338 nodes, 615 links, 21 groups, Built from commit 4309057 (2026-12-04)
+
+Code structure that graphify built from the AST: a dot is a function, class or module, a colour is a group of related code. Labels removed.
 
 **Commit activity**
 
@@ -201,8 +203,10 @@ The code is private, so I show the structure of the monitor and the license serv
 
 **Codebase graph**
 
-- Queue monitor. Code structure that graphify built from the AST: a dot is a function, class or module, a colour is a group of related code. Labels removed.: 135 files, 3 758 nodes, 10 964 links, 126 groups, 6371eec, 2026-12-04 commit
-- License server. Code structure that graphify built from the AST: a dot is a function, class or module, a colour is a group of related code. Labels removed.: 74 files, 1 145 nodes, 2 799 links, 51 groups, e82edf1, 2026-12-04 commit
+- Queue monitor: 135 files, 3,758 nodes, 10,964 links, 126 groups, Built from commit 6371eec (2026-12-04)
+- License server: 74 files, 1,145 nodes, 2,799 links, 51 groups, Built from commit e82edf1 (2026-12-04)
+
+Code structure that graphify built from the AST: a dot is a function, class or module, a colour is a group of related code. Labels removed.
 
 **Commit activity**
 
@@ -299,7 +303,9 @@ The code is private, so I show the code structure, the work history, a code exce
 
 **Codebase graph**
 
-- Trading system. Code structure that graphify built from the AST: a dot is a function, class or module, a colour is a group of related code. Labels removed.: 487 files, 15 756 nodes, 48 372 links, 387 groups, 396f055, 2026-12-04 commit
+- Trading system: 487 files, 15,756 nodes, 48,372 links, 387 groups, Built from commit 396f055 (2026-12-04)
+
+Code structure that graphify built from the AST: a dot is a function, class or module, a colour is a group of related code. Labels removed.
 
 **Commit activity**
 
@@ -401,7 +407,9 @@ The code is private and the user's data is sensitive, so I show only the code st
 
 **Codebase graph**
 
-- Offline accounting. Code structure that graphify built from the AST: a dot is a function, class or module, a colour is a group of related code. Labels removed.: 254 files, 6 197 nodes, 20 336 links, 169 groups, 30369b4, 2026-12-04 commit
+- Offline accounting: 254 files, 6,197 nodes, 20,336 links, 169 groups, Built from commit 30369b4 (2026-12-04)
+
+Code structure that graphify built from the AST: a dot is a function, class or module, a colour is a group of related code. Labels removed.
 
 **Commit activity**
 

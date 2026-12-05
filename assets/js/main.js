@@ -60,12 +60,205 @@
       }, { threshold: [0, 0.6, 1] }).observe(footer);
     }
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', trackSections);
-  } else {
-    trackSections();
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Reels: one row of screenshots. The arrows scroll by most of a screen; scroll snap lands on a frame.
+  var EDGE_PX = 2;
+  var STEP_SHARE = 0.85;
+  function setupReel(reel) {
+    var track = reel.querySelector('.reel-track');
+    var nav = reel.querySelector('.reel-nav');
+    if (!track || !nav) { return; }
+    var prev = nav.querySelector('[data-dir="-1"]');
+    var next = nav.querySelector('[data-dir="1"]');
+    var pending = false;
+    function update() {
+      pending = false;
+      var max = track.scrollWidth - track.clientWidth;
+      var atStart = track.scrollLeft <= EDGE_PX;
+      var atEnd = track.scrollLeft >= max - EDGE_PX;
+      nav.hidden = max <= EDGE_PX;
+      if (atStart && !atEnd && document.activeElement === prev) { next.focus(); }
+      if (atEnd && !atStart && document.activeElement === next) { prev.focus(); }
+      prev.disabled = atStart;
+      next.disabled = atEnd;
+    }
+    function schedule() {
+      if (!pending) { pending = true; window.requestAnimationFrame(update); }
+    }
+    function step(dir) {
+      track.scrollBy({ left: dir * track.clientWidth * STEP_SHARE, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    }
+    prev.addEventListener('click', function () { step(-1); });
+    next.addEventListener('click', function () { step(1); });
+    track.addEventListener('scroll', schedule, { passive: true });
+    if ('ResizeObserver' in window) { new ResizeObserver(schedule).observe(track); }
+    else { window.addEventListener('resize', schedule); }
+    update();
+  }
+
+  // Viewer: a link to an image (a.ev-link[data-lb]) opens in the page's <dialog class="lb">.
+  // The images of one case form a set: arrows, keys and swipes move through it.
+  var SWIPE_PX = 50;
+  var SWIPE_SPEED = 0.35;   // px per ms; a quick flick counts even when it is short
+  var PAN_STEP = 80;
+  function setupViewer() {
+    var dlg = document.querySelector('dialog.lb');
+    if (!dlg || typeof dlg.showModal !== 'function') { return; }
+    var stage = dlg.querySelector('.lb-stage');
+    // The image is created here, so the page never ships an <img> without a source.
+    var img = document.createElement('img');
+    img.className = 'lb-img';
+    img.alt = '';
+    img.decoding = 'async';
+    stage.appendChild(img);
+    var cap = dlg.querySelector('.lb-cap');
+    var count = dlg.querySelector('.lb-count');
+    var zoomBtn = dlg.querySelector('.lb-zoom');
+    var prevBtn = dlg.querySelector('.lb-prev');
+    var nextBtn = dlg.querySelector('.lb-next');
+    var items = [];
+    var index = 0;
+    var opener = null;
+
+    function isZoomed() { return dlg.classList.contains('is-zoomed'); }
+    function canZoom() {
+      return img.clientWidth > 0 &&
+        (img.naturalWidth > img.clientWidth + 1 || img.naturalHeight > img.clientHeight + 1);
+    }
+    function refreshZoom() {
+      var ok = isZoomed() || canZoom();
+      zoomBtn.hidden = !ok;
+      img.classList.toggle('no-zoom', !ok);
+    }
+    // Zoom to 100% around a point (client coordinates), so the spot under the pointer stays put.
+    function setZoom(on, cx, cy) {
+      if (on === isZoomed()) { return; }
+      var r = img.getBoundingClientRect();
+      var fx = cx == null || !r.width ? 0.5 : (cx - r.left) / r.width;
+      var fy = cy == null || !r.height ? 0.5 : (cy - r.top) / r.height;
+      dlg.classList.toggle('is-zoomed', on);
+      zoomBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) {
+        var s = stage.getBoundingClientRect();
+        var px = cx == null ? s.width / 2 : cx - s.left;
+        var py = cy == null ? s.height / 2 : cy - s.top;
+        stage.scrollLeft = img.offsetLeft + fx * img.offsetWidth - px;
+        stage.scrollTop = img.offsetTop + fy * img.offsetHeight - py;
+      } else {
+        stage.scrollLeft = 0;
+        stage.scrollTop = 0;
+      }
+      refreshZoom();
+    }
+    function caption(link) {
+      var thumb = link.querySelector('img');
+      return link.getAttribute('data-caption') || (thumb ? thumb.alt : '');
+    }
+    function show(i) {
+      index = (i + items.length) % items.length;
+      var link = items[index];
+      var thumb = link.querySelector('img');
+      setZoom(false);
+      img.alt = thumb ? thumb.alt : '';
+      img.src = link.href;
+      img.classList.toggle('is-loading', !img.complete);
+      cap.textContent = caption(link);
+      count.textContent = items.length > 1 ? (index + 1) + ' / ' + items.length : '';
+      prevBtn.hidden = nextBtn.hidden = items.length < 2;
+      refreshZoom();
+    }
+    function open(link) {
+      var scope = link.closest('.case') || document;
+      items = Array.prototype.slice.call(scope.querySelectorAll('a.ev-link[data-lb]'));
+      opener = link;
+      show(Math.max(0, items.indexOf(link)));
+      root.classList.add('lb-open');
+      dlg.showModal();
+      refreshZoom();
+    }
+
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+      var link = e.target.closest ? e.target.closest('a.ev-link[data-lb]') : null;
+      if (!link) { return; }
+      e.preventDefault();
+      open(link);
+    });
+    img.addEventListener('load', function () { img.classList.remove('is-loading'); refreshZoom(); });
+    img.addEventListener('error', function () { img.classList.remove('is-loading'); });
+    window.addEventListener('resize', function () { if (dlg.open) { refreshZoom(); } });
+    dlg.querySelector('.lb-close').addEventListener('click', function () { dlg.close(); });
+    prevBtn.addEventListener('click', function () { show(index - 1); });
+    nextBtn.addEventListener('click', function () { show(index + 1); });
+    zoomBtn.addEventListener('click', function () { setZoom(!isZoomed()); });
+    img.addEventListener('click', function (e) {
+      if (isZoomed()) { setZoom(false); }
+      else if (canZoom()) { setZoom(true, e.clientX, e.clientY); }
+    });
+    // A click on the empty stage around a fitted image closes the viewer.
+    stage.addEventListener('click', function (e) {
+      if (e.target === stage && !isZoomed()) { dlg.close(); }
+    });
+    dlg.addEventListener('keydown', function (e) {
+      var dx = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+      var dy = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0;
+      if (!dx && !dy) { return; }
+      if (isZoomed()) {
+        e.preventDefault();
+        stage.scrollBy(dx * PAN_STEP, dy * PAN_STEP);
+      } else if (dx && items.length > 1) {
+        e.preventDefault();
+        show(index + dx);
+      }
+    });
+    dlg.addEventListener('close', function () {
+      root.classList.remove('lb-open');
+      var target = items[index] || opener;
+      if (target) {
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+    });
+
+    // Touch swipe between images (fitted view only; a zoomed image pans instead).
+    var sx = 0;
+    var sy = 0;
+    var st = 0;
+    var tracking = false;
+    stage.addEventListener('pointerdown', function (e) {
+      tracking = e.isPrimary && e.pointerType !== 'mouse' && !isZoomed() && items.length > 1;
+      sx = e.clientX;
+      sy = e.clientY;
+      st = Date.now();
+    });
+    stage.addEventListener('pointercancel', function () { tracking = false; });
+    stage.addEventListener('pointerup', function (e) {
+      if (!tracking) { return; }
+      tracking = false;
+      var dx = e.clientX - sx;
+      var dy = e.clientY - sy;
+      var speed = Math.abs(dx) / Math.max(1, Date.now() - st);
+      if (Math.abs(dx) > Math.abs(dy) && (Math.abs(dx) > SWIPE_PX || (speed > SWIPE_SPEED && Math.abs(dx) > 16))) {
+        show(index + (dx < 0 ? 1 : -1));
+      }
+    });
+  }
+
+  function enhance() {
+    trackSections();
+    var reels = document.querySelectorAll('.reel');
+    for (var r = 0; r < reels.length; r++) { setupReel(reels[r]); }
+    setupViewer();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', enhance);
+  } else {
+    enhance();
+  }
+  var reduce = prefersReducedMotion();
   if (reduce) { return; }
 
   // 'js' hides the stamp until it is stamped once, so it can land on the page.
