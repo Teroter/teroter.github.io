@@ -33,7 +33,7 @@
   --fs-3xl: 3.12rem;
 
   --gutter: clamp(16px, 4.5vw, 56px);
-  --measure: 72ch;
+  --measure: 60ch; /* ~75-80 characters per line in the body font */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --topbar-h: 56px;
 }

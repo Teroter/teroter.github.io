@@ -447,10 +447,10 @@ Code structure that graphify built from the AST: a dot is a function, class or m
 #### The AI content pipeline from plan to publication
 
 - Content plan → Prompts in the character's voice (storylines)
-- Dataset of 49 images → Character LoRA (training on RunPod)
-- Prompts in the character's voice → ComfyUI on RunPod (prompts)
-- Character LoRA → ComfyUI on RunPod (recognizability)
-- ComfyUI on RunPod → Inpaint, 4K upscale, selection (candidates)
+- Dataset of 49 images → Character LoRA (training)
+- Prompts in the character's voice → ComfyUI on a remote GPU (prompts)
+- Character LoRA → ComfyUI on a remote GPU (recognizability)
+- ComfyUI on a remote GPU → Inpaint, 4K upscale, selection (candidates)
 - Inpaint, 4K upscale, selection → Packaging and publishing (selected 4K images)
 
 ## Other projects
