@@ -217,7 +217,7 @@
         "New features reach users without reinstalling.",
         "A background monitor for Windows (Python and Playwright) checks each queue every 30–60 seconds and sends alerts to Telegram.",
         "A Telegram bot with a Mini App for settings and the commands /settings, /link, /pause, /resume.",
-        "Semi-automatic actions in the payment queue: the bot proposes an action, a person confirms it with a Telegram button. A set of checks runs before every action, and an entry goes into an atomic state log after it, so nothing is processed twice.",
+        "Semi-automatic actions in the payment queue: the bot proposes an action, a person confirms it with a Telegram button. A set of checks runs before every action, and an entry goes into a state log after it, so nothing is processed twice.",
         "An Inno Setup installer with a tray icon, protection against a second launch, and updates verified by SHA-256.",
         "License server: a Cloudflare Worker with key activation, licenses, quotas and an admin panel. It assembles a separate set of browser scripts for each user.",
         "New features reach users in real time through a Durable Object, without polling the server."
@@ -314,6 +314,31 @@
         "Gemini"
       ],
       "startDate": "2026-10"
+    },
+    {
+      "name": "KYC application register on n8n (demo)",
+      "description": "A demo workflow on self-hosted n8n: an application form, rule checks, a register in Google Sheets, Telegram alerts and a daily digest. The data is made up, and the workflow has never handled real customers.",
+      "highlights": [
+        "Four made-up applications went through the form: one approved, one rejected, two needs_review. Statuses and reasons matched the rules.",
+        "A decision from the reviewer form updated the row in the sheet, and the digest sent one message with a two-day-old application.",
+        "All 7 runs in the n8n execution log succeeded. The workflow is exported to JSON without credentials.",
+        "An n8n application form: customer details, the document, source of funds and an optional scan. After submitting, the applicant sees the application number and status.",
+        "Six rules written as n8n expressions. An applicant under 18 or an expired document gives rejected. A country on the demo high-risk list, document type Other, source of funds Other or a missing scan gives needs_review; every other application gets approved.",
+        "A register in Google Sheets over OAuth2: one row per application with its status and reasons.",
+        "Telegram alerts for rejections and applications that need review, with a link to the decision form.",
+        "A reviewer form finds the row by application_id and records the decision, a comment and the time.",
+        "A daily digest on weekdays at 09:00 Kyiv time: one message listing applications that have waited longer than 24 hours."
+      ],
+      "keywords": [
+        "n8n (self-hosted)",
+        "Google Sheets API",
+        "Telegram Bot API",
+        "OAuth2",
+        "Python",
+        "Claude"
+      ],
+      "startDate": "2026-12",
+      "endDate": "2026-12"
     },
     {
       "name": "Mobile puzzle game on Unity",

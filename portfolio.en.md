@@ -34,7 +34,7 @@ This process is written into my orchestration policy for Claude Code: model role
 
 ## Case studies
 
-The five projects that best show how I work. The code is private, so each figure says where it comes from.
+Six cases: five projects in real use and a demo workflow on n8n. The project code is private, so each figure says where it comes from.
 
 ### A work tool for the KYC and Payment team
 
@@ -86,6 +86,67 @@ The five projects that best show how I work. The code is private, so each figure
 - Apps Script → PropertiesService (reads and writes)
 - Apps Script → Cloudflare Worker (queue actions)
 - Desktop queue monitor → Apps Script (queue state)
+
+#### ERD: 6 tables of the first version (MySQL)
+
+Six of the 29 tables in the first version. The database has no users table: a person is identified by the Google ID in `user_id`, and the allowlist by email. The schema declares no foreign keys, so the code keeps the links. `user_id` is unique in the subscriptions table, which puts it in the centre.
+
+- refresh_tokens: id (PK), token_id (UQ), user_id, email, expires_at, revoked, created_at
+- allowlist_emails: id (PK), email (UQ), role, domain_role, last_seen_at, created_at; 2 more fields
+- user_legal_acceptances: id (PK), user_id, document_type, version, accepted_at, ip_address
+- user_subscriptions: id (PK), user_id (UQ), email, plan, payment_code (UQ), pro_expires_at, trial_used, trial_expires_at, created_at; 2 more fields
+- subscription_audit_log: id (PK), user_id, action, old_plan, new_plan, old_expires_at, new_expires_at, performed_by, created_at; 3 more fields
+- user_notes: id (PK), user_id (UQ), content, version, updated_at; 1 more field
+- rt.email [0..N] → allow.email [0..1] (link kept only in code)
+- rt.user_id [0..N] → subs.user_id [0..1] (link kept only in code)
+- legal.user_id [0..N] → subs.user_id [0..1] (link kept only in code)
+- audit.user_id [0..N] → subs.user_id [0..1] (link kept only in code)
+- notes.user_id [0..1] → subs.user_id [0..1] (link kept only in code)
+
+#### Sequence diagram: the shared Postpone counter
+
+An agent and the desktop monitor change the same counter. Every change runs under one LockService lock, so two presses at the same moment never overwrite each other. The log keeps the last 30 actions.
+
+- 1. Agent → Apps Script: changePostponeCount(+1)
+- 2. Apps Script → Apps Script: check access and the ±1 step
+- 3. Apps Script → LockService: waitLock(500 ms)
+- 4. Apps Script → PropertiesService: read and write the counter
+- 5. Apps Script → PropertiesService: log entry (last 30 kept)
+- 6. Apps Script → LockService: releaseLock()
+- 7. Apps Script → Agent: new counter state
+- 8. Apps Script → Agent: error message
+- 9. Agent → Apps Script: getPostponeState()
+- 10. Apps Script → Agent: current state, no lock
+- 11. Desktop monitor → Cloudflare Worker: POST {token, action: after_pay}
+- 12. Cloudflare Worker → Apps Script: doPost
+- 13. Apps Script → Apps Script: check the token
+- 14. Apps Script → LockService: waitLock(500 ms)
+- 15. Apps Script → PropertiesService: counter +1 and a log entry
+- 16. Apps Script → Cloudflare Worker: result
+- 17. Cloudflare Worker → Desktop monitor: result
+- alt 4–8: [lock acquired] / [no lock within 500 ms]
+- loop 9–10: [every second]
+
+#### Activity diagram: sign-in and terms of use
+
+The tool opens for people on the allowlist who accepted the current edition of the terms. An acceptance is stored with the version, the time and a SHA-256 of the terms text. The decline button stores nothing.
+
+- Start → Opens the tool
+- Opens the tool → Email on the allowlist?
+- Email on the allowlist? no → No access page
+- Email on the allowlist? yes → Email on the blocklist?
+- Email on the blocklist? yes → Maintenance page
+- Email on the blocklist? no → Current edition accepted?
+- Current edition accepted? yes → The tool opens
+- Current edition accepted? no → Show the terms page
+- Show the terms page → Reads the terms, ticks 4 boxes
+- Reads the terms, ticks 4 boxes → Presses Accept?
+- Presses Accept? no → Declined, nothing stored
+- Presses Accept? yes → acceptTerms: version and boxes
+- acceptTerms: version and boxes → Current version and all boxes ticked?
+- Current version and all boxes ticked? no → Error: reload the page
+- Current version and all boxes ticked? yes → Under the user lock, store the acceptance: version, time, SHA-256
+- Under the user lock, store the acceptance: version, time, SHA-256 → The tool opens
 
 #### Evidence
 
@@ -159,7 +220,7 @@ Unchanged excerpt from the client side of the tool.
 
 - A background monitor for Windows (Python and Playwright) checks each queue every 30–60 seconds and sends alerts to Telegram.
 - A Telegram bot with a Mini App for settings and the commands /settings, /link, /pause, /resume.
-- Semi-automatic actions in the payment queue: the bot proposes an action, a person confirms it with a Telegram button. A set of checks runs before every action, and an entry goes into an atomic state log after it, so nothing is processed twice.
+- Semi-automatic actions in the payment queue: the bot proposes an action, a person confirms it with a Telegram button. A set of checks runs before every action, and an entry goes into a state log after it, so nothing is processed twice.
 - An Inno Setup installer with a tray icon, protection against a second launch, and updates verified by SHA-256.
 - License server: a Cloudflare Worker with key activation, licenses, quotas and an admin panel. It assembles a separate set of browser scripts for each user.
 - New features reach users in real time through a Durable Object, without polling the server.
@@ -194,6 +255,75 @@ Unchanged excerpt from the client side of the tool.
 - Browser scripts → CRM queues (run on the page)
 - Queue monitor → Worker: Telegram bot (queue events)
 - Worker: Telegram bot → Agent's Telegram (alerts)
+
+#### ERD: the license server (Cloudflare D1)
+
+A license is a row in `users` with a key hash and a device limit, and every activated browser has its own row in `devices`. The tool code sits in D1 as parts (`release_parts`) and as ready encrypted bundles (`release_bundles`).
+
+- events: id (PK), user_id, device_id, type, meta, ts
+- device_activity: device_id (PK), bucket (PK), net (PK), user_id, first_at, last_at; 4 more fields
+- release_parts: version (PK), name (PK), code
+- release_bundles: version (PK), variant (PK), sha256, bundle
+- devices: id (PK), user_id (FK), token_hash (UQ), version, last_seen, revoked_at; 5 more fields
+- day_offs: id (PK), user_id (FK), month, slot, planned_on, taken_on, device_id; UNIQUE (user_id, month, slot), 2 more
+- releases: version (PK), sha256, parts, is_active, published_at; 4 more fields
+- users: id (PK), name, key_hash (UQ), status, max_devices, flags; 7 more fields
+- events.device_id [0..N] → devices.id [0..1] (link kept only in code)
+- act.device_id [0..N] → devices.id [0..1] (link kept only in code)
+- parts.version [0..N] → releases.version [0..1] (link kept only in code)
+- bundles.version [0..N] → releases.version [0..1] (link kept only in code)
+- devices.user_id [0..N] → users.id [1]
+- dayoffs.user_id [0..N] → users.id [1]
+
+#### Sequence diagram: confirming a payment in Telegram
+
+The question goes to Telegram, the request's state goes to a file, and the monitor moves on. It collects the decision from the Worker on the next cycle. Nothing is paid until someone presses a button, and after 13 minutes without an answer the request goes back to a person.
+
+- 1. Queue monitor → CRM page: open postponed payments (once a minute)
+- 2. CRM page → Queue monitor: queue rows
+- 3. Queue monitor → State files: read the request log
+- 4. Queue monitor → Queue monitor: pick the request with the smallest timer
+- 5. Queue monitor → CRM page: profile and row checks
+- 6. Queue monitor → Cloudflare Worker: /api/ask: question with buttons
+- 7. Cloudflare Worker → Cloudflare Worker: KV: decision = pending
+- 8. Cloudflare Worker → Telegram: message with buttons
+- 9. Queue monitor → State files: status = awaiting_confirm
+- 10. Agent → Telegram: presses a button
+- 11. Telegram → Cloudflare Worker: webhook callback
+- 12. Cloudflare Worker → Cloudflare Worker: check access, store the answer
+- 13. Queue monitor → Cloudflare Worker: /api/decision (next cycle)
+- 14. Cloudflare Worker → Queue monitor: yes / no / pending
+- 15. Queue monitor → CRM page: re-check the row, change the payment status
+- 16. Queue monitor → State files: status = paid
+- 17. Queue monitor → Cloudflare Worker: payment notice
+- 18. Queue monitor → State files: status = declined
+- 19. Queue monitor → Cloudflare Worker: decline notice
+- 20. Queue monitor → Cloudflare Worker: "No answer" with Retry / Close buttons
+- 21. Queue monitor → State files: status = needs_attention
+- alt 15–21: [yes] / [no] / [13 min, no answer]
+
+#### Activity diagram: license activation and launch
+
+The device limit is checked in the same SQL statement that inserts the new device, so two activations at once cannot exceed it. The Worker builds the bundle for each feature set once and keeps it in D1.
+
+- Start → Device token saved?
+- Device token saved? no → The agent enters the key
+- Device token saved? yes → Check the device token
+- The agent enters the key → Find the key by its hash
+- Find the key by its hash → Key found and active?
+- Key found and active? no → Banner with the reason
+- Key found and active? yes → INSERT: fewer devices than the limit?
+- INSERT: fewer devices than the limit? no → Banner: device limit
+- INSERT: fewer devices than the limit? yes → Store the device, issue a token
+- Store the device, issue a token token saved → Check the device token
+- Check the device token → Device and key active?
+- Device and key active? no → Banner: access closed
+- Device and key active? yes → Bundle for this feature set exists?
+- Bundle for this feature set exists? no → Build from parts, encrypt and store in D1 (cipher AES-GCM)
+- Bundle for this feature set exists? yes → Issue a 15-minute session and the bundle hash
+- Build from parts, encrypt and store in D1 (cipher AES-GCM) → Issue a 15-minute session and the bundle hash
+- Issue a 15-minute session and the bundle hash → Download the bundle if the hash is new; decrypt and run it
+- Download the bundle if the hash is new; decrypt and run it → The tools run
 
 #### Evidence
 
@@ -236,7 +366,7 @@ def atomic_json_write(path: Path, data: Any) -> None:
         raise
 ```
 
-With this write, every queue action goes into the log without the risk of a corrupted file.
+The monitors save their filters and lists of tracked requests this way, so a crash mid-write cannot corrupt the file.
 
 #### Tests and security
 
@@ -394,6 +524,77 @@ Latest CI test run
 - Fuels and lubricants accounting → Encrypted SQLite (balances, movements)
 - Encrypted SQLite → Monthly reports (report for the month)
 
+#### ERD: fuel and lubricants accounting (SQLite)
+
+Eight main tables out of 26. Every movement of fuel or oil is a row in `pmm_movements`, and balances and reports are computed from that ledger. Quantities are stored as integers, in millilitres and grams.
+
+- import_batches: id (PK), kind, file_name, file_sha256, imported_at; UNIQUE (kind, file_sha256), 2 more
+- pmm_waybills: id (PK), number, sheet_type, date_from, date_to, meter_start_milli, meter_end_milli; 4 more fields
+- pmm_documents: id (PK), doc_type, operation, number, doc_date, unit_id (FK), import_batch_id (FK), created_at; 11 more fields
+- pmm_movements: id (PK), document_id (FK), op_date, unit_id (FK), vehicle_id (FK), nomenclature_id (FK), kind, litres_milli, kg_milli, waybill_id (FK); 5 more fields
+- pmm_reports: id (PK), unit_id (FK), number, date_from, date_to, doc_date, file_name; 10 more fields
+- units: id (PK), short_name, name_key (UQ), is_own, is_active; 6 more fields
+- vehicles: id (PK), model, number, number_key (UQ), kind; 4 more fields
+- nomenclature: id (PK), name, name_key (UQ), category, measure, density; 3 more fields
+- docs.import_batch_id [0..N] → batches.id [0..1]
+- moves.waybill_id [0..N] → waybills.id [0..1]
+- moves.document_id [0..N] → docs.id [1]
+- docs.unit_id [0..N] → units.id [1]
+- moves.unit_id [0..N] → units.id [1]
+- moves.vehicle_id [0..N] → vehicles.id [0..1]
+- moves.nomenclature_id [0..N] → nom.id [1]
+- reports.unit_id [0..N] → units.id [1]
+
+#### Sequence diagram: a report from saving to the file
+
+The server listens only on 127.0.0.1 and refuses requests from other sites. Without a password sign-in only the sign-in requests work. The Excel file is written to a temporary copy first and then replaces the old one in one step.
+
+- 1. Clerk → Browser: report dates and texts
+- 2. Browser → FastAPI: POST /api/pmm/reports
+- 3. FastAPI → FastAPI: Host and origin, session, Pydantic
+- 4. FastAPI → SQLite: BEGIN IMMEDIATE, INSERT pmm_reports and audit_log
+- 5. FastAPI → Browser: {id}
+- 6. Browser → FastAPI: GET …/preview
+- 7. FastAPI → Calculation and Excel: build_report_data
+- 8. Calculation and Excel → SQLite: SELECT pmm_movements up to date_to
+- 9. Calculation and Excel → Calculation and Excel: balances and warnings
+- 10. Calculation and Excel → FastAPI: report rows
+- 11. FastAPI → Browser: JSON for the preview
+- 12. Clerk → Browser: "Build Excel"
+- 13. Browser → FastAPI: POST …/xlsx
+- 14. FastAPI → Calculation and Excel: fill the form: own template or built-in
+- 15. Calculation and Excel → Reports folder: temporary file, then os.replace
+- 16. FastAPI → SQLite: UPDATE pmm_reports.file_name
+- 17. FastAPI → Browser: file name, warnings
+- 18. FastAPI → Browser: 409: the file is open in Excel
+- 19. Clerk → Browser: "Download"
+- 20. Browser → FastAPI: GET …/download
+- 21. FastAPI → FastAPI: is the file in the reports folder?
+- 22. FastAPI → Browser: FileResponse (.xlsx)
+- alt 15–18: [file written] / [file open in Excel]
+
+#### Activity diagram: the waybill generator
+
+Doubtful data in a waybill (different dates or warehouses in one document, an empty date, an unknown material) does not stop the run: the program lists it as warnings in the summary. Only a missing Python, missing input files or an export without document numbers stop it.
+
+- Start → Drops the files onto the .bat
+- Drops the files onto the .bat → Python and libraries present?
+- Python and libraries present? no → Hint on what to install
+- Python and libraries present? yes → Template and export found?
+- Template and export found? no → Message on what is missing
+- Template and export found? yes → Read the "Тех2" lookup and the export rows
+- Read the "Тех2" lookup and the export rows → Rows with a document number?
+- Rows with a document number? no → Error: not an export
+- Rows with a document number? yes → One waybill per document number
+- One waybill per document number → Copy the template sheet, fill the header and goods
+- Copy the template sheet, fill the header and goods → More waybills?
+- More waybills? yes → Copy the template sheet, fill the header and goods
+- More waybills? no → Save "Накладні <date>.xlsm" without overwriting an old file
+- Save "Накладні <date>.xlsm" without overwriting an old file → File written?
+- File written? no → Close the file in Excel and run again
+- File written? yes → Reviews the summary and warnings
+- Reviews the summary and warnings → Waybills in the "Накладні" folder
+
 #### Evidence
 
 The code is private and the user's data is sensitive, so I show only the code structure and the work history.
@@ -452,6 +653,79 @@ Code structure that graphify built from the AST: a dot is a function, class or m
 - Character LoRA → ComfyUI on a remote GPU (recognizability)
 - ComfyUI on a remote GPU → Inpaint, 4K upscale, selection (candidates)
 - Inpaint, 4K upscale, selection → Packaging and publishing (selected 4K images)
+
+### KYC application register on n8n (demo)
+
+*A demo workflow on self-hosted n8n: an application form, rule checks, a register in Google Sheets, Telegram alerts and a daily digest. The data is made up, and the workflow has never handled real customers.*
+
+**Period:** 2026-12  **My role:** Choice of scenario, accounts and the Google and Telegram connections.  **Status:** Demo on made-up data  **Stack:** n8n (self-hosted), Google Sheets API, Telegram Bot API, OAuth2, Python, Claude
+
+#### Problem
+
+- In KYC, applications should land in one register. Clear rejections should be filtered out at once, doubtful cases should go to a person, and an application waiting longer than a day for a decision must not get lost. Here that process is built on the n8n low-code platform.
+
+#### What I built
+
+- An n8n application form: customer details, the document, source of funds and an optional scan. After submitting, the applicant sees the application number and status.
+- Six rules written as n8n expressions. An applicant under 18 or an expired document gives `rejected`. A country on the demo high-risk list, document type Other, source of funds Other or a missing scan gives `needs_review`; every other application gets `approved`.
+- A register in Google Sheets over OAuth2: one row per application with its status and reasons.
+- Telegram alerts for rejections and applications that need review, with a link to the decision form.
+- A reviewer form finds the row by `application_id` and records the decision, a comment and the time.
+- A daily digest on weekdays at 09:00 Kyiv time: one message listing applications that have waited longer than 24 hours.
+
+#### How AI did the work
+
+- The workflow was built with the help of Claude. Claude wrote a Python script that generates the workflow JSON, set up the Google Cloud project and ran the tests in my browser. I created the n8n account, the Telegram bot and the credentials in n8n myself.
+
+#### Results
+
+- Four made-up applications went through the form: one `approved`, one `rejected`, two `needs_review`. Statuses and reasons matched the rules.
+- A decision from the reviewer form updated the row in the sheet, and the digest sent one message with a two-day-old application.
+- All 7 runs in the n8n execution log succeeded. The workflow is exported to JSON without credentials.
+
+#### Facts
+
+- Workflow nodes: **21 plus 3 notes** (Source: `n8n workflow export`)
+- Test applications: **4 through the form, 1 for the digest** (Source: `Google Sheets, n8n log`)
+- Successful runs: **7 of 7** (Source: `n8n execution log, 2026-12-10`)
+- Deployment: **local, n8n Community Edition 2.50** (Source: `start script`)
+
+#### Three workflow branches: intake, reviewer decision, daily digest. Every alert goes through one Telegram node
+
+- Application form → 6 rules and status (application)
+- Decision form → Find row by number (decision)
+- Schedule, weekdays 09:00 → Applications older than a day
+- 6 rules and status → Google Sheets (new row)
+- 6 rules and status → Telegram bot
+- Find row by number → Google Sheets (update)
+- Find row by number → Telegram bot
+- Google Sheets → Applications older than a day
+- Applications older than a day → Telegram bot
+
+#### Activity diagram: from application to decision
+
+The intake and reviewer branches. In the workflow one Switch node with three outputs routes by status; here it is drawn as two checks in a row. The digest runs separately, on a schedule.
+
+- Start → Fills in the form, optional scan
+- Fills in the form, optional scan → Clean the fields, assign an application number
+- Clean the fields, assign an application number → Check 6 rules, set status and reasons
+- Check 6 rules, set status and reasons → Append a row to Google Sheets
+- Append a row to Google Sheets → Sees the number and status
+- Append a row to Google Sheets → Status approved?
+- Status approved? yes → No alert
+- Status approved? no → Telegram alert with the reasons
+- Telegram alert with the reasons → Status needs_review?
+- Status needs_review? yes → Reviews the application, fills in the decision form
+- Status needs_review? no → Rejection in the register
+- Reviews the application, fills in the decision form → Find the row by application_id, write decision, comment and time
+- Find the row by application_id, write decision, comment and time → Confirmation in Telegram
+- Confirmation in Telegram → Decision in the register
+
+#### Demo limits
+
+- The workflow runs on a local n8n and has never been used with real customers.
+- Scans are not stored: the workflow only records whether a file was attached.
+- The reviewer form has no password, and the Google app is in Testing mode, so the Google connection has to be renewed every 7 days.
 
 ## Other projects
 
@@ -514,6 +788,7 @@ I translated with AI, then edited and checked the result. A text game on Steam: 
 - **Telegram Bot API, Mini Apps**: alerts, settings, action confirmations
 - **Playwright, Tampermonkey**: browser automation
 - **Google OAuth, REST API, webhooks**: authorization and integrations
+- **n8n (self-hosted)**: demo workflow: forms, Google Sheets, Telegram
 
 ### Backend, data, infrastructure
 
@@ -579,7 +854,7 @@ Lviv Polytechnic National University, Automation and Computer-Integrated Technol
 - **2026-09**: Claude Code becomes my main tool: a mobile game on Unity and the trading system with a plan of gates, tests and CI.
 - **2026-10**: ComfyUI workflows, video generation on a remote GPU, code review with a Sonnet and Opus pair.
 - **2026-11**: LoRA training and the launch of the content pipeline, a license server on Cloudflare Workers, offline accounting for a military unit, my own agent orchestration policy.
-- **2026-12**: An air-threat map with a LightGBM forecast and an accuracy check; 5,993 tests pass in the trading-system CI.
+- **2026-12**: An air-threat map with a LightGBM forecast and an accuracy check; 5,993 tests pass in the trading-system CI. First demo workflow on self-hosted n8n.
 
 ## Contact
 
