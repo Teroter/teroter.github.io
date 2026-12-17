@@ -161,7 +161,6 @@
       "name": "Compliance domain",
       "keywords": [
         "KYC",
-        "AML",
         "CDD",
         "GDPR",
         "Document verification",
@@ -357,18 +356,17 @@
       "startDate": "2026-09"
     },
     {
-      "name": "Air-threat map with an alert forecast",
-      "description": "A private map of air threats and a forecast of alert start times for Kyiv.",
+      "name": "Air-threat monitoring and alert forecast",
+      "description": "A private system that watches air threats and estimates the probability of an air-raid alert in Kyiv.",
       "highlights": [
-        "It collects data from public sources and Telegram channels, parses text with rules and no LLM, merges messages into tracks and forecasts the start of an alert with a LightGBM model that has an accuracy check. The map runs on a Cloudflare Worker and MapLibre, and the bot is available only to the owner. The python-reviewer and security-reviewer agents checked every phase."
+        "It collects data from public sources and 7 Telegram channels, parses the messages with rules and no LLM, and merges them into tracks. From these it estimates the probability that an alert will start in Kyiv within 15, 30, 60 or 120 minutes. The forecast parameters are fitted to the history of alerts, and each issued forecast is later checked against what happened. The forecast is still experimental, so its push notifications are off. The Telegram bot is available only to its owner. The python-reviewer agent checked every phase, and security-reviewer also checked the Telegram session, the secrets and access to the bot. A web map and a LightGBM model are still only planned."
       ],
       "keywords": [
         "Python",
-        "LightGBM",
         "Telethon",
-        "Cloudflare Workers",
-        "MapLibre",
-        "Docker"
+        "aiogram",
+        "SQLite",
+        "NumPy"
       ],
       "startDate": "2026-12"
     },

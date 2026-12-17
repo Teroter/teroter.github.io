@@ -737,13 +737,13 @@ The intake and reviewer branches. In the workflow one Switch node with three out
 
 The solver guarantees that no level has a dead end. The game has a level generator, a difficulty curve, encrypted saves and an architecture with separate layers and DI. Opus wrote the specifications and algorithms, Sonnet wrote the interface and editor tools, and Haiku handled translations and JSON. Nine Claude branches worked in parallel in git worktrees. As of 2026-10-20, 294 of 294 EditMode tests passed.
 
-### Air-threat map with an alert forecast
+### Air-threat monitoring and alert forecast
 
-*A private map of air threats and a forecast of alert start times for Kyiv.*
+*A private system that watches air threats and estimates the probability of an air-raid alert in Kyiv.*
 
-**Period:** 2026-12 — present  **Status:** In development  **Stack:** Python, LightGBM, Telethon, Cloudflare Workers, MapLibre, Docker
+**Period:** 2026-12 — present  **Status:** In development  **Stack:** Python, Telethon, aiogram, SQLite, NumPy
 
-It collects data from public sources and Telegram channels, parses text with rules and no LLM, merges messages into tracks and forecasts the start of an alert with a LightGBM model that has an accuracy check. The map runs on a Cloudflare Worker and MapLibre, and the bot is available only to the owner. The python-reviewer and security-reviewer agents checked every phase.
+It collects data from public sources and 7 Telegram channels, parses the messages with rules and no LLM, and merges them into tracks. From these it estimates the probability that an alert will start in Kyiv within 15, 30, 60 or 120 minutes. The forecast parameters are fitted to the history of alerts, and each issued forecast is later checked against what happened. The forecast is still experimental, so its push notifications are off. The Telegram bot is available only to its owner. The python-reviewer agent checked every phase, and security-reviewer also checked the Telegram session, the secrets and access to the bot. A web map and a LightGBM model are still only planned.
 
 ### Ukrainian game localizations
 
@@ -762,7 +762,7 @@ I translated with AI, then edited and checked the result. A text game on Steam: 
 - **Cloud & DevOps**: Cloudflare Workers, Cloudflare D1, Cloudflare KV, Durable Objects, Docker, PM2, nginx, Linux, VPS, Git, GitHub Actions, gitleaks
 - **Testing & quality**: pytest, Vitest, Unity Test Framework, Code review, Security audit
 - **Generative AI media**: ComfyUI, Stable Diffusion XL, Flux, LoRA training, RunPod, Gemini
-- **Compliance domain**: KYC, AML, CDD, GDPR, Document verification, Fraud monitoring, iGaming
+- **Compliance domain**: KYC, CDD, GDPR, Document verification, Fraud monitoring, iGaming
 
 ### AI for development
 
@@ -807,7 +807,7 @@ I translated with AI, then edited and checked the result. A text game on Steam: 
 
 ### Domain knowledge
 
-- **KYC, AML, CDD, GDPR**: 2.5+ years in iGaming
+- **KYC, CDD, GDPR**: 2.5+ years in iGaming
 - **Document authenticity checks, fraud monitoring**: KYCAID
 
 ## Experience
@@ -854,11 +854,11 @@ Lviv Polytechnic National University, Automation and Computer-Integrated Technol
 - **2026-09**: Claude Code becomes my main tool: a mobile game on Unity and the trading system with a plan of gates, tests and CI.
 - **2026-10**: ComfyUI workflows, video generation on a remote GPU, code review with a Sonnet and Opus pair.
 - **2026-11**: LoRA training and the launch of the content pipeline, a license server on Cloudflare Workers, offline accounting for a military unit, my own agent orchestration policy.
-- **2026-12**: An air-threat map with a LightGBM forecast and an accuracy check; 5,993 tests pass in the trading-system CI. First demo workflow on self-hosted n8n.
+- **2026-12**: An air-raid alert forecast for Kyiv with an accuracy check; 5,993 tests pass in the trading-system CI. First demo workflow on self-hosted n8n.
 
 ## Contact
 
-I am open to remote work: full-time, part-time or individual freelance tasks. Areas: AI implementation and process automation, internal tools, bots, integrations. My KYC/AML experience is useful in fintech and iGaming.
+I am open to remote work: full-time, part-time or individual freelance tasks. Areas: AI implementation and process automation, internal tools, bots, integrations. My KYC experience is useful in fintech and iGaming.
 
 - Email: j.isovertkov@gmail.com
 - GitHub: https://github.com/Teroter (The repositories are private.)
